@@ -43,7 +43,8 @@ async def cmd_start(message: types.Message) -> None:
 
             "📚 <b>Команды</b>\n"
             "/help — полное руководство\n"
-            "/actions — все действия по категориям"
+            "/actions — все действия по категориям\n"
+            "/about — о боте"
         ),
         parse_mode="HTML",
     )

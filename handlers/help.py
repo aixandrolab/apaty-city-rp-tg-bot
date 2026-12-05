@@ -111,7 +111,8 @@ async def cmd_help(message: types.Message) -> None:
     blocks = [b for b in blocks if b]
 
     footer = (
-        "\n📜 <b>/actions</b> — подробный список с описанием каждого действия"
+        "\n📜 <b>/actions</b> — подробный список с описанием каждого действия\n"
+        "ℹ️ <b>/about</b> — о боте"
     )
 
     await _send_paginated(message, intro, blocks, footer)
