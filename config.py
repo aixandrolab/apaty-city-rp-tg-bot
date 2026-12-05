@@ -1,5 +1,6 @@
 import os
 from dataclasses import dataclass
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -8,6 +9,7 @@ load_dotenv()
 @dataclass(frozen=True)
 class Config:
     bot_token: str
+    bot_name: str = "ApatyCity RP"
 
 
 def load_config() -> Config:
