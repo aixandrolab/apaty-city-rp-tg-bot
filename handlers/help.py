@@ -89,15 +89,19 @@ async def cmd_help(message: types.Message) -> None:
 
         "<b>🎯 Сразу с целью</b>\n"
         "<blockquote>"
-        "Укажи пользователя через <code>@username</code> — и принять "
-        "сможет только он:\n"
-        "<code>@бот снежок @username</code>"
+        "Укажи цель — и действие сработает <b>мгновенно</b>, "
+        "без кнопок «Принять/Отклонить»:\n"
+        "<code>@бот снежок @username</code>\n"
+        "<code>@бот снежок Иван</code>\n"
+        "<code>@бот снежок в @username</code>\n\n"
+        "Подойдёт и username, и обычное имя — например, если "
+        "у человека скрыт username."
         "</blockquote>\n\n"
 
         "<b>❌ Отклонение</b>\n"
         "<blockquote>"
-        "Не хочешь участвовать? Нажми «Отклонить» — сценка случится, "
-        "но с другим исходом."
+        "Если цель не указана и кто-то нажал «Отклонить» — "
+        "сценка случится, но с другим исходом."
         "</blockquote>\n\n"
 
         "<b>🎲 Категории действий</b>\n"
@@ -112,7 +116,7 @@ async def cmd_help(message: types.Message) -> None:
 
     footer = (
         "\n📜 <b>/actions</b> — подробный список с описанием каждого действия\n"
-        "ℹ️ <b>/about</b> — о боте"
+        "ℹ️ <b>/about</b> — о боте и версия"
     )
 
     await _send_paginated(message, intro, blocks, footer)

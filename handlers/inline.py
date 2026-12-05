@@ -1,3 +1,5 @@
+import html
+import random
 from uuid import uuid4
 
 from aiogram import Router, types
@@ -8,7 +10,7 @@ from aiogram.types import (
     InputTextMessageContent,
 )
 
-from db import create_pending, get_action_by_name, get_all_actions
+from db import create_pending, get_all_actions, get_texts
 from rp.parser import parse_query
 
 router = Router(name="inline_router")
@@ -16,7 +18,7 @@ router = Router(name="inline_router")
 PAGE_SIZE = 40
 
 
-def _keyboard(pending_id: int) -> InlineKeyboardMarkup:
+def _accept_keyboard(pending_id: int) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(inline_keyboard=[[
         InlineKeyboardButton(
             text="✅ Принять", callback_data=f"accept|{pending_id}",
@@ -27,44 +29,71 @@ def _keyboard(pending_id: int) -> InlineKeyboardMarkup:
     ]])
 
 
-def _result(
+def _normalize_target(target: str) -> str:
+    target = target.strip()
+    if target.startswith("@"):
+        return target
+    if target and all(c.isascii() and (c.isalnum() or c == "_") for c in target):
+        return f"@{target}"
+    return target
+
+
+def _pending_result(
     action,
     author_id: int,
     author_name: str,
-    target: str | None,
 ) -> InlineQueryResultArticle:
     pending_id = create_pending(
         action_id=action.id,
         author_id=author_id,
         author_name=author_name,
-        target_username=target,
+        target_username=None,
     )
 
-    if target:
-        text = (
-            f"{action.emoji} <b>{author_name}</b> целится: "
-            f"<b>{action.display_name}</b> → <b>@{target}</b>!\n\n"
-            f"<i>@{target}</i>, принимаешь вызов?"
-        )
-        title = f"{action.emoji} {action.display_name} → @{target}"
-        desc = f"Только @{target} может принять"
-    else:
-        text = (
-            f"{action.emoji} <b>{author_name}</b> готов(а): "
-            f"<b>{action.display_name}</b>!\n\n"
-            f"<i>Кто примет вызов?</i>"
-        )
-        title = f"{action.emoji} {action.display_name}"
-        desc = "Нажми «Принять», чтобы стать целью"
+    text = (
+        f"{action.emoji} <b>{author_name}</b> готов(а): "
+        f"<b>{action.display_name}</b>!\n\n"
+        f"<i>Кто примет вызов?</i>"
+    )
 
     return InlineQueryResultArticle(
-        id=f"{action.id}:{uuid4()}",
-        title=title,
-        description=desc,
+        id=f"pending:{action.id}:{uuid4()}",
+        title=f"{action.emoji} {action.display_name}",
+        description="Нажми «Принять», чтобы стать целью",
         input_message_content=InputTextMessageContent(
             message_text=text, parse_mode="HTML"
         ),
-        reply_markup=_keyboard(pending_id),
+        reply_markup=_accept_keyboard(pending_id),
+    )
+
+
+def _executed_result(
+    action,
+    author_name: str,
+    target_text: str,
+) -> InlineQueryResultArticle:
+    target = _normalize_target(target_text)
+    texts = get_texts(action.id, "success")
+
+    if texts:
+        template = random.choice(texts)
+        message = template.format(
+            author=html.escape(author_name),
+            target=html.escape(target),
+        )
+    else:
+        message = (
+            f"{action.emoji} <b>{html.escape(author_name)}</b> "
+            f"{action.verb} в <b>{html.escape(target)}</b>!"
+        )
+
+    return InlineQueryResultArticle(
+        id=f"exec:{action.id}:{uuid4()}",
+        title=f"{action.emoji} {action.display_name} → {target}",
+        description=f"Мгновенно: {action.verb}",
+        input_message_content=InputTextMessageContent(
+            message_text=message, parse_mode="HTML"
+        ),
     )
 
 
@@ -72,26 +101,23 @@ async def _send_action_page(
     inline_query: types.InlineQuery,
     user: types.User,
     offset_raw: str,
+    all_actions: list,
 ) -> None:
-    all_actions = get_all_actions()
-
     try:
         offset = int(offset_raw or "0")
     except ValueError:
         offset = 0
 
     chunk = all_actions[offset: offset + PAGE_SIZE]
-    results: list[InlineQueryResultArticle] = [
-        _result(action, user.id, user.first_name, None)
+    results = [
+        _pending_result(action, user.id, user.first_name)
         for action in chunk
     ]
-
     next_offset = (
         str(offset + PAGE_SIZE)
         if offset + PAGE_SIZE < len(all_actions)
         else ""
     )
-
     await inline_query.answer(
         results=results,
         cache_time=0,
@@ -103,26 +129,37 @@ async def _send_action_page(
 @router.inline_query()
 async def inline_rp_handler(inline_query: types.InlineQuery) -> None:
     user = inline_query.from_user
-    parsed = parse_query(inline_query.query)
+    all_actions = get_all_actions()
+
+    variants = sorted(
+        [(a.name, a.display_name) for a in all_actions],
+        key=lambda v: len(v[1]),
+        reverse=True,
+    )
+    parsed = parse_query(inline_query.query, variants)
 
     if parsed.is_empty:
         await _send_action_page(
-            inline_query, user, inline_query.offset
+            inline_query, user, inline_query.offset, all_actions
         )
         return
 
-    action = get_action_by_name(parsed.action_name)
+    action = next(
+        (a for a in all_actions if a.name == parsed.action_name),
+        None,
+    )
     if not action:
         await _send_action_page(
-            inline_query, user, inline_query.offset
+            inline_query, user, inline_query.offset, all_actions
         )
         return
 
-    target = parsed.target_username
-    if target and (user.username or "").lower() == target.lower():
-        target = None
-
-    result = _result(action, user.id, user.first_name, target)
+    if parsed.target_text:
+        result = _executed_result(
+            action, user.first_name, parsed.target_text
+        )
+    else:
+        result = _pending_result(action, user.id, user.first_name)
 
     await inline_query.answer(
         results=[result],
