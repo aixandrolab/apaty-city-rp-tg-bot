@@ -1,7 +1,12 @@
 import re
 from dataclasses import dataclass
 
-QUERY_PATTERN = re.compile(r"^\s*([^\s@][^\s]*?)(?:\s+@(\w{3,32}))?\s*$")
+QUERY_PATTERN = re.compile(r"^\s*([^\s@].*?)(?:\s+@(\w{3,32}))?\s*$")
+SPACES = re.compile(r"\s+")
+
+
+def _normalize(name: str) -> str:
+    return SPACES.sub("_", name.strip().lower())
 
 
 @dataclass(frozen=True)
@@ -21,6 +26,6 @@ def parse_query(text: str) -> ParsedQuery:
     if not match:
         return ParsedQuery(None, None)
     return ParsedQuery(
-        action_name=match.group(1).lower(),
+        action_name=_normalize(match.group(1)),
         target_username=match.group(2),
     )

@@ -17,6 +17,10 @@ class Action:
     requires_accept: int
     enabled: int
 
+    @property
+    def display_name(self) -> str:
+        return self.name.replace("_", " ")
+
 
 @dataclass(frozen=True)
 class Pending:

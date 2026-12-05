@@ -28,7 +28,10 @@ async def cmd_actions(message: types.Message) -> None:
     if not actions:
         await message.answer("Список действий пуст.")
         return
-    lines = [f"{a.emoji} <b>{a.name}</b> — {a.verb}" for a in actions]
+    lines = [
+        f"{a.emoji} <b>{a.display_name}</b> — {a.verb}"
+        for a in actions
+    ]
     await message.answer(
         "<b>Доступные действия:</b>\n\n" + "\n".join(lines),
         parse_mode="HTML",
