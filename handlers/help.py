@@ -2,37 +2,134 @@ from aiogram import Router, types
 from aiogram.filters import Command
 
 from db import get_all_actions
+from rp.categories import CATEGORIES
 
 router = Router(name="help_router")
+
+MAX_LEN = 3800
+
+
+def _collapsed_short(
+    category: str,
+    names: list[str],
+    by_name: dict,
+) -> str:
+    items = [
+        f"{by_name[n].emoji} {by_name[n].display_name}"
+        for n in names
+        if n in by_name
+    ]
+    if not items:
+        return ""
+    return (
+        f"<b>{category}</b>\n"
+        f"<blockquote expandable>{' • '.join(items)}</blockquote>"
+    )
+
+
+def _collapsed_detailed(
+    category: str,
+    names: list[str],
+    by_name: dict,
+) -> str:
+    items = [
+        f"{by_name[n].emoji} <b>{by_name[n].display_name}</b> — {by_name[n].verb}"
+        for n in names
+        if n in by_name
+    ]
+    if not items:
+        return ""
+    return (
+        f"<b>{category}</b>\n"
+        f"<blockquote expandable>{chr(10).join(items)}</blockquote>"
+    )
+
+
+async def _send_paginated(
+    message: types.Message,
+    header: str,
+    blocks: list[str],
+    footer: str = "",
+) -> None:
+    full = header + "\n\n".join(blocks) + footer
+    if len(full) <= MAX_LEN:
+        await message.answer(full, parse_mode="HTML")
+        return
+
+    await message.answer(header.strip(), parse_mode="HTML")
+    current = ""
+    for block in blocks:
+        if len(current) + len(block) + 2 > MAX_LEN and current:
+            await message.answer(current, parse_mode="HTML")
+            current = block
+        else:
+            current = f"{current}\n\n{block}" if current else block
+    if current:
+        await message.answer(current, parse_mode="HTML")
+    if footer:
+        await message.answer(footer.strip(), parse_mode="HTML")
 
 
 @router.message(Command("help"))
 async def cmd_help(message: types.Message) -> None:
-    await message.answer(
-        "<b>ApatyCity RP</b>\n\n"
-        "Вызови меня в любом чате через <code>@имя_бота</code>.\n\n"
-        "<b>Как это работает:</b>\n"
-        "1. Напиши <code>@бот</code> → выбери действие.\n"
-        "2. В чат уйдёт сообщение с кнопками «Принять» / «Отклонить».\n"
-        "3. Кто нажмёт «Принять» — станет целью действия.\n"
-        "4. Сообщение превратится в случайную сценку с этим пользователем.\n\n"
-        "Можно сразу указать цель: <code>@бот снежок @username</code>.\n\n"
-        "Список действий: /actions",
-        parse_mode="HTML",
+    by_name = {a.name: a for a in get_all_actions()}
+
+    intro = (
+        "🎭 <b>ApatyCity RP</b>\n"
+        "<i>Полное руководство</i>\n\n"
+
+        "<b>🚀 Быстрый старт</b>\n"
+        "<blockquote>"
+        "1. Напиши <code>@имя_бота</code> в любом чате\n"
+        "2. Выбери действие из выпадающего списка\n"
+        "3. Отправь сообщение — в чате появятся кнопки\n"
+        "4. Кто нажмёт «✅ Принять» — станет целью\n"
+        "5. Сообщение превратится в случайную сценку"
+        "</blockquote>\n\n"
+
+        "<b>🎯 Сразу с целью</b>\n"
+        "<blockquote>"
+        "Укажи пользователя через <code>@username</code> — и принять "
+        "сможет только он:\n"
+        "<code>@бот снежок @username</code>"
+        "</blockquote>\n\n"
+
+        "<b>❌ Отклонение</b>\n"
+        "<blockquote>"
+        "Не хочешь участвовать? Нажми «Отклонить» — сценка случится, "
+        "но с другим исходом."
+        "</blockquote>\n\n"
+
+        "<b>🎲 Категории действий</b>\n"
+        "<i>Нажми на блок — он раскроется</i>\n\n"
     )
+
+    blocks = [
+        _collapsed_short(cat, names, by_name)
+        for cat, names in CATEGORIES.items()
+    ]
+    blocks = [b for b in blocks if b]
+
+    footer = (
+        "\n📜 <b>/actions</b> — подробный список с описанием каждого действия"
+    )
+
+    await _send_paginated(message, intro, blocks, footer)
 
 
 @router.message(Command("actions"))
 async def cmd_actions(message: types.Message) -> None:
-    actions = get_all_actions()
-    if not actions:
-        await message.answer("Список действий пуст.")
-        return
-    lines = [
-        f"{a.emoji} <b>{a.display_name}</b> — {a.verb}"
-        for a in actions
-    ]
-    await message.answer(
-        "<b>Доступные действия:</b>\n\n" + "\n".join(lines),
-        parse_mode="HTML",
+    by_name = {a.name: a for a in get_all_actions()}
+
+    header = (
+        "🎭 <b>Все действия ApatyCity RP</b>\n"
+        "<i>Нажми на блок — он раскроется</i>\n\n"
     )
+
+    blocks = [
+        _collapsed_detailed(cat, names, by_name)
+        for cat, names in CATEGORIES.items()
+    ]
+    blocks = [b for b in blocks if b]
+
+    await _send_paginated(message, header, blocks)
