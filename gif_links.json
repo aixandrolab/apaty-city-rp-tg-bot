@@ -1,20 +1,4 @@
 {
-  "обнять": [
-    {
-      "url": "https://media.tenor.com/X6YT2FsV3bAAAAPo/cat.mp4",
-      "thumbnail_url": "https://media.tenor.com/X6YT2FsV3bAAAAAM/cat.gif",
-      "width": 498,
-      "height": 382,
-      "duration": 2
-    },
-    {
-      "url": "https://media.tenor.com/ZWnVRfAnxOcAAAPo/miss-you.mp4",
-      "thumbnail_url": "https://media.tenor.com/ZWnVRfAnxOcAAAAM/miss-you.gif",
-      "width": 164,
-      "height": 294,
-      "duration": 6
-    }
-  ],
   "снежок": [
     {
       "url": "https://media.tenor.com/xhXskES3PNwAAAPo/snow-fort-snowball-fight.mp4",
@@ -29,6 +13,22 @@
       "width": 498,
       "height": 282,
       "duration": 3
+    }
+  ],
+  "обнять": [
+    {
+      "url": "https://media.tenor.com/X6YT2FsV3bAAAAPo/cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/X6YT2FsV3bAAAAAM/cat.gif",
+      "width": 498,
+      "height": 382,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/ZWnVRfAnxOcAAAPo/miss-you.mp4",
+      "thumbnail_url": "https://media.tenor.com/ZWnVRfAnxOcAAAAM/miss-you.gif",
+      "width": 164,
+      "height": 294,
+      "duration": 6
     }
   ],
   "поцеловать": [
@@ -47,6 +47,150 @@
       "duration": 1
     }
   ],
+  "погладить": [
+    {
+      "url": "https://media.tenor.com/zKKwMArSjikAAAPo/cosytales-cute.mp4",
+      "thumbnail_url": "https://media.tenor.com/zKKwMArSjikAAAAM/cosytales-cute.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/JEuKkNxk2jMAAAPo/head-pat-chick.mp4",
+      "thumbnail_url": "https://media.tenor.com/JEuKkNxk2jMAAAAM/head-pat-chick.gif",
+      "width": 498,
+      "height": 340,
+      "duration": 2
+    }
+  ],
+  "приобнять": [
+    {
+      "url": "https://media.tenor.com/vSLL_TIM3lIAAAPo/hug-comfort.mp4",
+      "thumbnail_url": "https://media.tenor.com/vSLL_TIM3lIAAAAM/hug-comfort.gif",
+      "width": 640,
+      "height": 386,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/rEjJeYi5_goAAAPo/side-hug-rod.mp4",
+      "thumbnail_url": "https://media.tenor.com/rEjJeYi5_goAAAAM/side-hug-rod.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 3
+    }
+  ],
+  "укусить": [
+    {
+      "url": "https://media.tenor.com/mI5d76FnU-QAAAPo/bite-cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/mI5d76FnU-QAAAAM/bite-cat.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/5MvsJeBUDV4AAAPo/funny-animals-kitty.mp4",
+      "thumbnail_url": "https://media.tenor.com/5MvsJeBUDV4AAAAM/funny-animals-kitty.gif",
+      "width": 640,
+      "height": 614,
+      "duration": 6
+    }
+  ],
+  "ударить": [
+    {
+      "url": "https://media.tenor.com/25f3EArLzgcAAAPo/punch-in-the-face-joshua-buatsi.mp4",
+      "thumbnail_url": "https://media.tenor.com/25f3EArLzgcAAAAM/punch-in-the-face-joshua-buatsi.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/dsIGsGiAiOgAAAPo/ippo-sendo.mp4",
+      "thumbnail_url": "https://media.tenor.com/dsIGsGiAiOgAAAAM/ippo-sendo.gif",
+      "width": 400,
+      "height": 300,
+      "duration": 2
+    }
+  ],
+  "пнуть": [
+    {
+      "url": "https://media.tenor.com/jbgoKoS8VBAAAAPo/kick-drop-kick.mp4",
+      "thumbnail_url": "https://media.tenor.com/jbgoKoS8VBAAAAAM/kick-drop-kick.gif",
+      "width": 498,
+      "height": 272,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/QNT_7fsAWacAAAPo/kick.mp4",
+      "thumbnail_url": "https://media.tenor.com/QNT_7fsAWacAAAAM/kick.gif",
+      "width": 640,
+      "height": 534,
+      "duration": 1
+    }
+  ],
+  "пощекотать": [
+    {
+      "url": "https://media.tenor.com/AcuokF7Bv6EAAAPo/milk-and-mocha-tickle-bear.mp4",
+      "thumbnail_url": "https://media.tenor.com/AcuokF7Bv6EAAAAM/milk-and-mocha-tickle-bear.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/WERe7Xq88dQAAAPo/elmo-tickle.mp4",
+      "thumbnail_url": "https://media.tenor.com/WERe7Xq88dQAAAAM/elmo-tickle.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 3
+    }
+  ],
+  "покормить": [
+    {
+      "url": "https://media.tenor.com/s-ksLWtMxTgAAAPo/bubu-bubu-dudu.mp4",
+      "thumbnail_url": "https://media.tenor.com/s-ksLWtMxTgAAAAM/bubu-bubu-dudu.gif",
+      "width": 240,
+      "height": 240,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/6ug-53SkT58AAAPo/peach-and-goma-peach-loves-goma.mp4",
+      "thumbnail_url": "https://media.tenor.com/6ug-53SkT58AAAAM/peach-and-goma-peach-loves-goma.gif",
+      "width": 360,
+      "height": 360,
+      "duration": 2
+    }
+  ],
+  "подарить_цветы": [
+    {
+      "url": "https://media.tenor.com/bByE3h7-VVMAAAPo/cat-cats.mp4",
+      "thumbnail_url": "https://media.tenor.com/bByE3h7-VVMAAAAM/cat-cats.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 6
+    },
+    {
+      "url": "https://media.tenor.com/RUirV7Sgg2AAAAPo/romantice-cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/RUirV7Sgg2AAAAAM/romantice-cat.gif",
+      "width": 144,
+      "height": 128,
+      "duration": 1
+    }
+  ],
+  "спеть": [
+    {
+      "url": "https://media.tenor.com/Vt41WQiX4MwAAAPo/singing-littlebitofab.mp4",
+      "thumbnail_url": "https://media.tenor.com/Vt41WQiX4MwAAAAM/singing-littlebitofab.gif",
+      "width": 640,
+      "height": 608,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/uKM1eieWMD4AAAPo/hi-hair-flip.mp4",
+      "thumbnail_url": "https://media.tenor.com/uKM1eieWMD4AAAAM/hi-hair-flip.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 3
+    }
+  ],
   "станцевать": [
     {
       "url": "https://media.tenor.com/aoxiQ5q3ufYAAAPo/kh%C3%B3c.mp4",
@@ -60,6 +204,358 @@
       "thumbnail_url": "https://media.tenor.com/wJN0KILbzvAAAAAM/scuba-celebrate.gif",
       "width": 498,
       "height": 498,
+      "duration": 1
+    }
+  ],
+  "подмигнуть": [
+    {
+      "url": "https://media.tenor.com/CXdCDKj3RP0AAAPo/blinkie-wink.mp4",
+      "thumbnail_url": "https://media.tenor.com/CXdCDKj3RP0AAAAM/blinkie-wink.gif",
+      "width": 200,
+      "height": 212,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/QgdFUH1e7lgAAAPo/yes-wink.mp4",
+      "thumbnail_url": "https://media.tenor.com/QgdFUH1e7lgAAAAM/yes-wink.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "пожать_руку": [
+    {
+      "url": "https://media.tenor.com/0k5SbsM5cI0AAAPo/gifgod-remasteredgifs.mp4",
+      "thumbnail_url": "https://media.tenor.com/0k5SbsM5cI0AAAAM/gifgod-remasteredgifs.gif",
+      "width": 498,
+      "height": 340,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/XIqrmQWSWMAAAAPo/agreed-handshake.mp4",
+      "thumbnail_url": "https://media.tenor.com/XIqrmQWSWMAAAAAM/agreed-handshake.gif",
+      "width": 640,
+      "height": 476,
+      "duration": 3
+    }
+  ],
+  "похвалить": [
+    {
+      "url": "https://media.tenor.com/TsVXIAMBZXoAAAPo/cat-thumbs-up-thumbs-up.mp4",
+      "thumbnail_url": "https://media.tenor.com/TsVXIAMBZXoAAAAM/cat-thumbs-up-thumbs-up.gif",
+      "width": 256,
+      "height": 240,
+      "duration": 6
+    },
+    {
+      "url": "https://media.tenor.com/t0gkGMRKmu0AAAPo/ok-nice-grafic.mp4",
+      "thumbnail_url": "https://media.tenor.com/t0gkGMRKmu0AAAAM/ok-nice-grafic.gif",
+      "width": 320,
+      "height": 240,
+      "duration": 5
+    }
+  ],
+  "толкнуть": [
+    {
+      "url": "https://media.tenor.com/pgup5QswF30AAAPo/twitter-bubu-push.mp4",
+      "thumbnail_url": "https://media.tenor.com/pgup5QswF30AAAAM/twitter-bubu-push.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/igGpXA0RLYYAAAPo/kick-yeet-gtfo.mp4",
+      "thumbnail_url": "https://media.tenor.com/igGpXA0RLYYAAAAM/kick-yeet-gtfo.gif",
+      "width": 288,
+      "height": 288,
+      "duration": 2
+    }
+  ],
+  "облить_водой": [
+    {
+      "url": "https://media.tenor.com/XuNkF_0-2S4AAAPo/zxcv.mp4",
+      "thumbnail_url": "https://media.tenor.com/XuNkF_0-2S4AAAAM/zxcv.gif",
+      "width": 220,
+      "height": 136,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/Kpnt2vVnWT8AAAPo/balde-de-agua-splash.mp4",
+      "thumbnail_url": "https://media.tenor.com/Kpnt2vVnWT8AAAAM/balde-de-agua-splash.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 2
+    }
+  ],
+  "обрызгать": [
+    {
+      "url": "https://media.tenor.com/SIZtnIGd32wAAAPo/spray-water.mp4",
+      "thumbnail_url": "https://media.tenor.com/SIZtnIGd32wAAAAM/spray-water.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/pdqASdWo4eoAAAPo/water-spray-stop.mp4",
+      "thumbnail_url": "https://media.tenor.com/pdqASdWo4eoAAAAM/water-spray-stop.gif",
+      "width": 330,
+      "height": 314,
+      "duration": 3
+    }
+  ],
+  "щелкнуть": [
+    {
+      "url": "https://media.tenor.com/oNKMUxixCY4AAAPo/flick.mp4",
+      "thumbnail_url": "https://media.tenor.com/oNKMUxixCY4AAAAM/flick.gif",
+      "width": 640,
+      "height": 312,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/XGa68gwrjEoAAAPo/flick.mp4",
+      "thumbnail_url": "https://media.tenor.com/XGa68gwrjEoAAAAM/flick.gif",
+      "width": 370,
+      "height": 300,
+      "duration": 1
+    }
+  ],
+  "пощечина": [
+    {
+      "url": "https://media.tenor.com/wGf6Ufr7_jMAAAPo/phone-slap.mp4",
+      "thumbnail_url": "https://media.tenor.com/wGf6Ufr7_jMAAAAM/phone-slap.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/1Oj6Q5IELpsAAAPo/slap-slap-you.mp4",
+      "thumbnail_url": "https://media.tenor.com/1Oj6Q5IELpsAAAAM/slap-slap-you.gif",
+      "width": 290,
+      "height": 218,
+      "duration": 2
+    }
+  ],
+  "взять_за_руку": [
+    {
+      "url": "https://media.tenor.com/pprLW5N-hTsAAAPo/skipping-couples.mp4",
+      "thumbnail_url": "https://media.tenor.com/pprLW5N-hTsAAAAM/skipping-couples.gif",
+      "width": 600,
+      "height": 600,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/_GaKut5naUoAAAPo/kiss.mp4",
+      "thumbnail_url": "https://media.tenor.com/_GaKut5naUoAAAAM/kiss.gif",
+      "width": 220,
+      "height": 208,
+      "duration": 3
+    }
+  ],
+  "укрыть_пледом": [
+    {
+      "url": "https://media.tenor.com/OmoSg-LpvMYAAAPo/cat-drinda.mp4",
+      "thumbnail_url": "https://media.tenor.com/OmoSg-LpvMYAAAAM/cat-drinda.gif",
+      "width": 374,
+      "height": 498,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/LaguzxGM1xgAAAPo/kawaii-cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/LaguzxGM1xgAAAAM/kawaii-cat.gif",
+      "width": 320,
+      "height": 320,
+      "duration": 1
+    }
+  ],
+  "успокоить": [
+    {
+      "url": "https://media.tenor.com/mp1pVA9vo0EAAAPo/calm-down-simmer-down.mp4",
+      "thumbnail_url": "https://media.tenor.com/mp1pVA9vo0EAAAAM/calm-down-simmer-down.gif",
+      "width": 300,
+      "height": 300,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/PXuTAoemIj8AAAPo/calm-down-loki.mp4",
+      "thumbnail_url": "https://media.tenor.com/PXuTAoemIj8AAAAM/calm-down-loki.gif",
+      "width": 386,
+      "height": 498,
+      "duration": 3
+    }
+  ],
+  "флиртовать": [
+    {
+      "url": "https://media.tenor.com/CkcpJVNajB0AAAPo/sabrina-carpenter-sabrina.mp4",
+      "thumbnail_url": "https://media.tenor.com/CkcpJVNajB0AAAAM/sabrina-carpenter-sabrina.gif",
+      "width": 426,
+      "height": 320,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/NldMcKBhx1sAAAPo/ohhhh-ohh-yeah.mp4",
+      "thumbnail_url": "https://media.tenor.com/NldMcKBhx1sAAAAM/ohhhh-ohh-yeah.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "признаться": [
+    {
+      "url": "https://media.tenor.com/YUzSi77KQJcAAAPo/yell-shy.mp4",
+      "thumbnail_url": "https://media.tenor.com/YUzSi77KQJcAAAAM/yell-shy.gif",
+      "width": 640,
+      "height": 334,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/xmOs1daRm7IAAAPo/jade-unjaded.mp4",
+      "thumbnail_url": "https://media.tenor.com/xmOs1daRm7IAAAAM/jade-unjaded.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "комплимент": [
+    {
+      "url": "https://media.tenor.com/QVPxZX4FAxkAAAPo/finch-finch-care.mp4",
+      "thumbnail_url": "https://media.tenor.com/QVPxZX4FAxkAAAAM/finch-finch-care.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/bEq6OWyjBgQAAAPo/thats-the-nicest-thing-anyone-ever-said-to-me-dwight-manfredi.mp4",
+      "thumbnail_url": "https://media.tenor.com/bEq6OWyjBgQAAAAM/thats-the-nicest-thing-anyone-ever-said-to-me-dwight-manfredi.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 3
+    }
+  ],
+  "анекдот": [
+    {
+      "url": "https://media.tenor.com/M5eeMI-sp7gAAAPo/funny.mp4",
+      "thumbnail_url": "https://media.tenor.com/M5eeMI-sp7gAAAAM/funny.gif",
+      "width": 240,
+      "height": 234,
+      "duration": 6
+    },
+    {
+      "url": "https://media.tenor.com/YOnfoLVr5DMAAAPo/laughs-laughing-cute.mp4",
+      "thumbnail_url": "https://media.tenor.com/YOnfoLVr5DMAAAAM/laughs-laughing-cute.gif",
+      "width": 498,
+      "height": 404,
+      "duration": 2
+    }
+  ],
+  "фокус": [
+    {
+      "url": "https://media.tenor.com/zs-6k2lFHGsAAAPo/steve-carrell-magic.mp4",
+      "thumbnail_url": "https://media.tenor.com/zs-6k2lFHGsAAAAM/steve-carrell-magic.gif",
+      "width": 640,
+      "height": 478,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/Dq0uwQ4pO88AAAPo/aeons-aeonsroleplay.mp4",
+      "thumbnail_url": "https://media.tenor.com/Dq0uwQ4pO88AAAAM/aeons-aeonsroleplay.gif",
+      "width": 640,
+      "height": 604,
+      "duration": 3
+    }
+  ],
+  "напугать": [
+    {
+      "url": "https://media.tenor.com/n_CqFXFSBUoAAAPo/nostalgiasedge.mp4",
+      "thumbnail_url": "https://media.tenor.com/n_CqFXFSBUoAAAAM/nostalgiasedge.gif",
+      "width": 320,
+      "height": 326,
+      "duration": 10
+    },
+    {
+      "url": "https://media.tenor.com/9cKgmMI6T8MAAAPo/pudgy.mp4",
+      "thumbnail_url": "https://media.tenor.com/9cKgmMI6T8MAAAAM/pudgy.gif",
+      "width": 220,
+      "height": 220,
+      "duration": 1
+    }
+  ],
+  "торт": [
+    {
+      "url": "https://media.tenor.com/ok3VQWBDOAsAAAPo/rosieriver-twitch.mp4",
+      "thumbnail_url": "https://media.tenor.com/ok3VQWBDOAsAAAAM/rosieriver-twitch.gif",
+      "width": 640,
+      "height": 586,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/crY4-tdLUnEAAAPo/noah-sacompany.mp4",
+      "thumbnail_url": "https://media.tenor.com/crY4-tdLUnEAAAAM/noah-sacompany.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 2
+    }
+  ],
+  "угостить_кофе": [
+    {
+      "url": "https://media.tenor.com/JDoVWuQwwk4AAAPo/coffee-cup-of-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/JDoVWuQwwk4AAAAM/coffee-cup-of-coffee.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/yvPktveG_7MAAAPo/sleepy-cat-morning-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/yvPktveG_7MAAAAM/sleepy-cat-morning-coffee.gif",
+      "width": 336,
+      "height": 498,
+      "duration": 6
+    }
+  ],
+  "подарок": [
+    {
+      "url": "https://media.tenor.com/uJ-JeMCce2oAAAPo/gift-present.mp4",
+      "thumbnail_url": "https://media.tenor.com/uJ-JeMCce2oAAAAM/gift-present.gif",
+      "width": 226,
+      "height": 226,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/Y4XX22a6BrwAAAPo/christmas-holiday.mp4",
+      "thumbnail_url": "https://media.tenor.com/Y4XX22a6BrwAAAAM/christmas-holiday.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 2
+    }
+  ],
+  "взъерошить": [
+    {
+      "url": "https://media.tenor.com/KQjGC1uS0oIAAAPo/tired-groggy.mp4",
+      "thumbnail_url": "https://media.tenor.com/KQjGC1uS0oIAAAAM/tired-groggy.gif",
+      "width": 220,
+      "height": 234,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/-ow-XqZJ9GQAAAPo/offended-messy-hair.mp4",
+      "thumbnail_url": "https://media.tenor.com/-ow-XqZJ9GQAAAAM/offended-messy-hair.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 1
+    }
+  ],
+  "подбодрить": [
+    {
+      "url": "https://media.tenor.com/cD6OQ1VwpLgAAAPo/there-cheer.mp4",
+      "thumbnail_url": "https://media.tenor.com/cD6OQ1VwpLgAAAAM/there-cheer.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/L_n0r8W6n4UAAAPo/squidward-spongebob.mp4",
+      "thumbnail_url": "https://media.tenor.com/L_n0r8W6n4UAAAAM/squidward-spongebob.gif",
+      "width": 498,
+      "height": 312,
       "duration": 1
     }
   ],
@@ -77,6 +573,566 @@
       "width": 352,
       "height": 180,
       "duration": 1
+    }
+  ],
+  "помахать": [
+    {
+      "url": "https://media.tenor.com/4EElxXeHiZwAAAPo/forrest-gump-wave.mp4",
+      "thumbnail_url": "https://media.tenor.com/4EElxXeHiZwAAAAM/forrest-gump-wave.gif",
+      "width": 256,
+      "height": 256,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/rSkfhdUyqyYAAAPo/slap-in-the-face-random.mp4",
+      "thumbnail_url": "https://media.tenor.com/rSkfhdUyqyYAAAAM/slap-in-the-face-random.gif",
+      "width": 480,
+      "height": 326,
+      "duration": 2
+    }
+  ],
+  "погулять": [
+    {
+      "url": "https://media.tenor.com/yKsvHNEjVV8AAAPo/peach-and.mp4",
+      "thumbnail_url": "https://media.tenor.com/yKsvHNEjVV8AAAAM/peach-and.gif",
+      "width": 640,
+      "height": 590,
+      "duration": 7
+    },
+    {
+      "url": "https://media.tenor.com/R1W1yt7t22sAAAPo/cute-baby-cute-kids.mp4",
+      "thumbnail_url": "https://media.tenor.com/R1W1yt7t22sAAAAM/cute-baby-cute-kids.gif",
+      "width": 498,
+      "height": 468,
+      "duration": 6
+    }
+  ],
+  "посидеть_рядом": [
+    {
+      "url": "https://media.tenor.com/qeJfgh7IsGoAAAPo/i-love-you-so-much-together.mp4",
+      "thumbnail_url": "https://media.tenor.com/qeJfgh7IsGoAAAAM/i-love-you-so-much-together.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/iu4_Iszr_EIAAAPo/sitting-on-a-pier.mp4",
+      "thumbnail_url": "https://media.tenor.com/iu4_Iszr_EIAAAAM/sitting-on-a-pier.gif",
+      "width": 360,
+      "height": 420,
+      "duration": 8
+    }
+  ],
+  "поиграть": [
+    {
+      "url": "https://media.tenor.com/i1Hn_Rkco4IAAAPo/controller-grass.mp4",
+      "thumbnail_url": "https://media.tenor.com/i1Hn_Rkco4IAAAAM/controller-grass.gif",
+      "width": 450,
+      "height": 340,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/EpShZk5jzWEAAAPo/bart-simpson-video-games.mp4",
+      "thumbnail_url": "https://media.tenor.com/EpShZk5jzWEAAAAM/bart-simpson-video-games.gif",
+      "width": 498,
+      "height": 376,
+      "duration": 2
+    }
+  ],
+  "посмеяться": [
+    {
+      "url": "https://media.tenor.com/FSe3cXW5i6cAAAPo/petty-ahhh.mp4",
+      "thumbnail_url": "https://media.tenor.com/FSe3cXW5i6cAAAAM/petty-ahhh.gif",
+      "width": 540,
+      "height": 480,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/VGIIJTVrVe4AAAPo/e.mp4",
+      "thumbnail_url": "https://media.tenor.com/VGIIJTVrVe4AAAAM/e.gif",
+      "width": 498,
+      "height": 442,
+      "duration": 4
+    }
+  ],
+  "поддержать": [
+    {
+      "url": "https://media.tenor.com/QiU4aGw4jP0AAAPo/daily-dose-of-support-hug.mp4",
+      "thumbnail_url": "https://media.tenor.com/QiU4aGw4jP0AAAAM/daily-dose-of-support-hug.gif",
+      "width": 498,
+      "height": 364,
+      "duration": 8
+    },
+    {
+      "url": "https://media.tenor.com/8I6sNK0LvlUAAAPo/hug.mp4",
+      "thumbnail_url": "https://media.tenor.com/8I6sNK0LvlUAAAAM/hug.gif",
+      "width": 498,
+      "height": 450,
+      "duration": 1
+    }
+  ],
+  "дать_совет": [
+    {
+      "url": "https://media.tenor.com/n2Rbo_n43TgAAAPo/im-very-good-at-giving-advice-jack-donaghy.mp4",
+      "thumbnail_url": "https://media.tenor.com/n2Rbo_n43TgAAAAM/im-very-good-at-giving-advice-jack-donaghy.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/fzSBCuDhyk8AAAPo/may-i-give-you-some-advice-opinion.mp4",
+      "thumbnail_url": "https://media.tenor.com/fzSBCuDhyk8AAAAM/may-i-give-you-some-advice-opinion.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 2
+    }
+  ],
+  "рассказать_историю": [
+    {
+      "url": "https://media.tenor.com/apZGNL0878sAAAPo/the-office-interested.mp4",
+      "thumbnail_url": "https://media.tenor.com/apZGNL0878sAAAAM/the-office-interested.gif",
+      "width": 300,
+      "height": 168,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/k_vM9RmXDdoAAAPo/entertainment-michael-jackson.mp4",
+      "thumbnail_url": "https://media.tenor.com/k_vM9RmXDdoAAAAM/entertainment-michael-jackson.gif",
+      "width": 420,
+      "height": 314,
+      "duration": 2
+    }
+  ],
+  "поделиться_секретом": [
+    {
+      "url": "https://media.tenor.com/mvIFlQZZHMUAAAPo/hamster-meme-stan-twitter-hamster.mp4",
+      "thumbnail_url": "https://media.tenor.com/mvIFlQZZHMUAAAAM/hamster-meme-stan-twitter-hamster.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/XffY1JWEi9AAAAPo/dokterkulitku-dr-arthur.mp4",
+      "thumbnail_url": "https://media.tenor.com/XffY1JWEi9AAAAAM/dokterkulitku-dr-arthur.gif",
+      "width": 444,
+      "height": 640,
+      "duration": 1
+    }
+  ],
+  "помочь": [
+    {
+      "url": "https://media.tenor.com/IxU-nYLVgDIAAAPo/lending-a-hand-john-oates.mp4",
+      "thumbnail_url": "https://media.tenor.com/IxU-nYLVgDIAAAAM/lending-a-hand-john-oates.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/rp4mwnDIo1cAAAPo/jesus-saves-us-jesus.mp4",
+      "thumbnail_url": "https://media.tenor.com/rp4mwnDIo1cAAAAM/jesus-saves-us-jesus.gif",
+      "width": 362,
+      "height": 498,
+      "duration": 6
+    }
+  ],
+  "подвезти": [
+    {
+      "url": "https://media.tenor.com/7l0jZbo5vaUAAAPo/cat-dog.mp4",
+      "thumbnail_url": "https://media.tenor.com/7l0jZbo5vaUAAAAM/cat-dog.gif",
+      "width": 384,
+      "height": 480,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/TvfTRZtq3ZUAAAPo/jagyasini-singh-car-racing-car.mp4",
+      "thumbnail_url": "https://media.tenor.com/TvfTRZtq3ZUAAAAM/jagyasini-singh-car-racing-car.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 1
+    }
+  ],
+  "дать_списать": [
+    {
+      "url": "https://media.tenor.com/OtR5vp1C3QcAAAPo/fb-f-band-i-gdown.mp4",
+      "thumbnail_url": "https://media.tenor.com/OtR5vp1C3QcAAAAM/fb-f-band-i-gdown.gif",
+      "width": 640,
+      "height": 480,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/3V4Lmj9hsvUAAAPo/mr-bean.mp4",
+      "thumbnail_url": "https://media.tenor.com/3V4Lmj9hsvUAAAAM/mr-bean.gif",
+      "width": 246,
+      "height": 164,
+      "duration": 8
+    }
+  ],
+  "подарить_улыбку": [
+    {
+      "url": "https://media.tenor.com/9uVteOiduLwAAAPo/happy-happy-dog.mp4",
+      "thumbnail_url": "https://media.tenor.com/9uVteOiduLwAAAAM/happy-happy-dog.gif",
+      "width": 150,
+      "height": 150,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/PmN1Nij8NpcAAAPo/tamil-chat-startamilchat.mp4",
+      "thumbnail_url": "https://media.tenor.com/PmN1Nij8NpcAAAAM/tamil-chat-startamilchat.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 2
+    }
+  ],
+  "погладить_по_спине": [
+    {
+      "url": "https://media.tenor.com/E2_TbQYiJnsAAAPo/cat-massage.mp4",
+      "thumbnail_url": "https://media.tenor.com/E2_TbQYiJnsAAAAM/cat-massage.gif",
+      "width": 498,
+      "height": 444,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/67gM1DctlMsAAAPo/peach-goma.mp4",
+      "thumbnail_url": "https://media.tenor.com/67gM1DctlMsAAAAM/peach-goma.gif",
+      "width": 302,
+      "height": 244,
+      "duration": 2
+    }
+  ],
+  "обнять_крепко": [
+    {
+      "url": "https://media.tenor.com/PyZKzvjzD9YAAAPo/hugs-and-kisses.mp4",
+      "thumbnail_url": "https://media.tenor.com/PyZKzvjzD9YAAAAM/hugs-and-kisses.gif",
+      "width": 166,
+      "height": 294,
+      "duration": 6
+    },
+    {
+      "url": "https://media.tenor.com/YpHD_NlqHucAAAPo/mocha-and-milk-bears-milk.mp4",
+      "thumbnail_url": "https://media.tenor.com/YpHD_NlqHucAAAAM/mocha-and-milk-bears-milk.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 1
+    }
+  ],
+  "угостить_чаем": [
+    {
+      "url": "https://media.tenor.com/K3eI2NAG7o0AAAPo/tea.mp4",
+      "thumbnail_url": "https://media.tenor.com/K3eI2NAG7o0AAAAM/tea.gif",
+      "width": 640,
+      "height": 336,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/P5fMSOBS8mkAAAPo/milk-and-mocha-tea-time.mp4",
+      "thumbnail_url": "https://media.tenor.com/P5fMSOBS8mkAAAAM/milk-and-mocha-tea-time.gif",
+      "width": 498,
+      "height": 330,
+      "duration": 3
+    }
+  ],
+  "чаепитие": [
+    {
+      "url": "https://media.tenor.com/ksZErJvmqRAAAAPo/alice-in-wonderland-tea-party.mp4",
+      "thumbnail_url": "https://media.tenor.com/ksZErJvmqRAAAAAM/alice-in-wonderland-tea-party.gif",
+      "width": 500,
+      "height": 280,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/H9BPUGrSuScAAAPo/tea-party-tea-party-h3.mp4",
+      "thumbnail_url": "https://media.tenor.com/H9BPUGrSuScAAAAM/tea-party-tea-party-h3.gif",
+      "width": 498,
+      "height": 334,
+      "duration": 5
+    }
+  ],
+  "угостить_пиццей": [
+    {
+      "url": "https://media.tenor.com/UwGDvpV3KjwAAAPo/deep-dish-pepperoni-pizza-deep-dish-pizza.mp4",
+      "thumbnail_url": "https://media.tenor.com/UwGDvpV3KjwAAAAM/deep-dish-pepperoni-pizza-deep-dish-pizza.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/kJFtVfGATJ0AAAPo/love-food.mp4",
+      "thumbnail_url": "https://media.tenor.com/kJFtVfGATJ0AAAAM/love-food.gif",
+      "width": 384,
+      "height": 480,
+      "duration": 4
+    }
+  ],
+  "угостить_мороженым": [
+    {
+      "url": "https://media.tenor.com/1BbwI6ABX98AAAPo/ice-cream.mp4",
+      "thumbnail_url": "https://media.tenor.com/1BbwI6ABX98AAAAM/ice-cream.gif",
+      "width": 280,
+      "height": 498,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/MIguZOOWM9AAAAPo/lick-ice-cream.mp4",
+      "thumbnail_url": "https://media.tenor.com/MIguZOOWM9AAAAAM/lick-ice-cream.gif",
+      "width": 300,
+      "height": 300,
+      "duration": 1
+    }
+  ],
+  "угостить_шоколадом": [
+    {
+      "url": "https://media.tenor.com/7T-78BLSwm4AAAPo/chocolate-bar.mp4",
+      "thumbnail_url": "https://media.tenor.com/7T-78BLSwm4AAAAM/chocolate-bar.gif",
+      "width": 498,
+      "height": 374,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/Gflr-Z4pxQsAAAPo/chocolate-kiss.mp4",
+      "thumbnail_url": "https://media.tenor.com/Gflr-Z4pxQsAAAAM/chocolate-kiss.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 2
+    }
+  ],
+  "угостить_супом": [
+    {
+      "url": "https://media.tenor.com/iloG3RhBDooAAAPo/soup-chicken-noodle-soup.mp4",
+      "thumbnail_url": "https://media.tenor.com/iloG3RhBDooAAAAM/soup-chicken-noodle-soup.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/0aFlVQSBY-EAAAPo/soup-soup-season.mp4",
+      "thumbnail_url": "https://media.tenor.com/0aFlVQSBY-EAAAAM/soup-soup-season.gif",
+      "width": 320,
+      "height": 294,
+      "duration": 1
+    }
+  ],
+  "угостить_блинами": [
+    {
+      "url": "https://media.tenor.com/chlGY8SaMH0AAAPo/pancakes-syrup.mp4",
+      "thumbnail_url": "https://media.tenor.com/chlGY8SaMH0AAAAM/pancakes-syrup.gif",
+      "width": 400,
+      "height": 498,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/RJ_TPwiLOSQAAAPo/pooh-bear.mp4",
+      "thumbnail_url": "https://media.tenor.com/RJ_TPwiLOSQAAAAM/pooh-bear.gif",
+      "width": 640,
+      "height": 540,
+      "duration": 2
+    }
+  ],
+  "угостить_печеньем": [
+    {
+      "url": "https://media.tenor.com/LJtMw0AjIbsAAAPo/champagne-barbie-cookie-monster.mp4",
+      "thumbnail_url": "https://media.tenor.com/LJtMw0AjIbsAAAAM/champagne-barbie-cookie-monster.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/OmlaNnEZHLUAAAPo/insomnia-cookies-chocolate-chunk-cookies.mp4",
+      "thumbnail_url": "https://media.tenor.com/OmlaNnEZHLUAAAAM/insomnia-cookies-chocolate-chunk-cookies.gif",
+      "width": 282,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "угостить_соком": [
+    {
+      "url": "https://media.tenor.com/mmjFRZ3nzN4AAAPo/orange-juice-sumo-de-laranja.mp4",
+      "thumbnail_url": "https://media.tenor.com/mmjFRZ3nzN4AAAAM/orange-juice-sumo-de-laranja.gif",
+      "width": 340,
+      "height": 340,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/XsRbQbB1HCMAAAPo/party-drink.mp4",
+      "thumbnail_url": "https://media.tenor.com/XsRbQbB1HCMAAAAM/party-drink.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 1
+    }
+  ],
+  "угостить_кефиром": [
+    {
+      "url": "https://media.tenor.com/DZfoyVLK7WsAAAPo/the-milk-chug-animation.mp4",
+      "thumbnail_url": "https://media.tenor.com/DZfoyVLK7WsAAAAM/the-milk-chug-animation.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/yW7Is8m78SoAAAPo/one-tree-hill-haley-james-scott.mp4",
+      "thumbnail_url": "https://media.tenor.com/yW7Is8m78SoAAAAM/one-tree-hill-haley-james-scott.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 1
+    }
+  ],
+  "приготовить_ужин": [
+    {
+      "url": "https://media.tenor.com/wDUzVweWjF0AAAPo/they-might-be-giants-tmbg.mp4",
+      "thumbnail_url": "https://media.tenor.com/wDUzVweWjF0AAAAM/they-might-be-giants-tmbg.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/RWLTXqd_6Y8AAAPo/cat-cooking-cooking.mp4",
+      "thumbnail_url": "https://media.tenor.com/RWLTXqd_6Y8AAAAM/cat-cooking-cooking.gif",
+      "width": 360,
+      "height": 234,
+      "duration": 1
+    }
+  ],
+  "поделиться_наушниками": [
+    {
+      "url": "https://media.tenor.com/TimydXweCbwAAAPo/watermeljin-little.mp4",
+      "thumbnail_url": "https://media.tenor.com/TimydXweCbwAAAAM/watermeljin-little.gif",
+      "width": 554,
+      "height": 640,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/GfTyV2q6FHIAAAPo/delirious.mp4",
+      "thumbnail_url": "https://media.tenor.com/GfTyV2q6FHIAAAAM/delirious.gif",
+      "width": 498,
+      "height": 374,
+      "duration": 3
+    }
+  ],
+  "подержать_зонт": [
+    {
+      "url": "https://media.tenor.com/_c44XcCm_D4AAAPo/chippy-the-pocoyo-pudgy-penguins.mp4",
+      "thumbnail_url": "https://media.tenor.com/_c44XcCm_D4AAAAM/chippy-the-pocoyo-pudgy-penguins.gif",
+      "width": 300,
+      "height": 300,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/D7FMmagopxEAAAPo/despicable-me-minions.mp4",
+      "thumbnail_url": "https://media.tenor.com/D7FMmagopxEAAAAM/despicable-me-minions.gif",
+      "width": 498,
+      "height": 264,
+      "duration": 3
+    }
+  ],
+  "дать_куртку": [
+    {
+      "url": "https://media.tenor.com/JEwSiQofYUEAAAPo/go-along-for-the-ride-fun.mp4",
+      "thumbnail_url": "https://media.tenor.com/JEwSiQofYUEAAAAM/go-along-for-the-ride-fun.gif",
+      "width": 242,
+      "height": 242,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/JUYY5ajQvB4AAAPo/snoopyyy.mp4",
+      "thumbnail_url": "https://media.tenor.com/JUYY5ajQvB4AAAAM/snoopyyy.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 1
+    }
+  ],
+  "сделать_фото": [
+    {
+      "url": "https://media.tenor.com/JqfOly581p4AAAPo/phone-camera.mp4",
+      "thumbnail_url": "https://media.tenor.com/JqfOly581p4AAAAM/phone-camera.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/2RxSMmBhtv0AAAPo/take-selfie-took-selfie.mp4",
+      "thumbnail_url": "https://media.tenor.com/2RxSMmBhtv0AAAAM/take-selfie-took-selfie.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 1
+    }
+  ],
+  "посмотреть_на_звёзды": [
+    {
+      "url": "https://media.tenor.com/47MEc3Ifl28AAAPo/bubu-dudu-bubu.mp4",
+      "thumbnail_url": "https://media.tenor.com/47MEc3Ifl28AAAAM/bubu-dudu-bubu.gif",
+      "width": 440,
+      "height": 498,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/Ap5NSq67cVsAAAPo/shooting-star-hug.mp4",
+      "thumbnail_url": "https://media.tenor.com/Ap5NSq67cVsAAAAM/shooting-star-hug.gif",
+      "width": 428,
+      "height": 342,
+      "duration": 2
+    }
+  ],
+  "рассказать_стих": [
+    {
+      "url": "https://media.tenor.com/LPRXNTj8g2kAAAPo/ratatouille-remy.mp4",
+      "thumbnail_url": "https://media.tenor.com/LPRXNTj8g2kAAAAM/ratatouille-remy.gif",
+      "width": 640,
+      "height": 268,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/Cimws2BCkHEAAAPo/poetry-snaps.mp4",
+      "thumbnail_url": "https://media.tenor.com/Cimws2BCkHEAAAAM/poetry-snaps.gif",
+      "width": 550,
+      "height": 342,
+      "duration": 1
+    }
+  ],
+  "спрятать": [
+    {
+      "url": "https://media.tenor.com/0e5Jmc1ae4oAAAPo/mandalorian-baby-yoda.mp4",
+      "thumbnail_url": "https://media.tenor.com/0e5Jmc1ae4oAAAAM/mandalorian-baby-yoda.gif",
+      "width": 640,
+      "height": 360,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/8PBVNNK4ewcAAAPo/cat-hello-cat-peek.mp4",
+      "thumbnail_url": "https://media.tenor.com/8PBVNNK4ewcAAAAM/cat-hello-cat-peek.gif",
+      "width": 282,
+      "height": 498,
+      "duration": 3
+    }
+  ],
+  "поздравить": [
+    {
+      "url": "https://media.tenor.com/v5kgi5Z4k78AAAPo/congratulations-congratulations-with-confetti.mp4",
+      "thumbnail_url": "https://media.tenor.com/v5kgi5Z4k78AAAAM/congratulations-congratulations-with-confetti.gif",
+      "width": 480,
+      "height": 480,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/QPlD1onmI6cAAAPo/rsv.mp4",
+      "thumbnail_url": "https://media.tenor.com/QPlD1onmI6cAAAAM/rsv.gif",
+      "width": 640,
+      "height": 640,
+      "duration": 6
+    }
+  ],
+  "пожужжать_на_ухо": [
+    {
+      "url": "https://media.tenor.com/IM1N6sxDc68AAAPo/buzz-bee.mp4",
+      "thumbnail_url": "https://media.tenor.com/IM1N6sxDc68AAAAM/buzz-bee.gif",
+      "width": 640,
+      "height": 480,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/YWmZlPbtYggAAAPo/cooksux-bee.mp4",
+      "thumbnail_url": "https://media.tenor.com/YWmZlPbtYggAAAAM/cooksux-bee.gif",
+      "width": 408,
+      "height": 640,
+      "duration": 3
     }
   ]
 }

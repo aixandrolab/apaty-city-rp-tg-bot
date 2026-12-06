@@ -1,4 +1,8 @@
+import re
 from dataclasses import dataclass
+
+_WHITESPACE = re.compile(r"\s+")
+_NBSP = ("\u00a0", "\u202f", "\u2009")
 
 
 @dataclass(frozen=True)
@@ -9,6 +13,12 @@ class ParsedQuery:
     @property
     def is_empty(self) -> bool:
         return self.action_name is None
+
+
+def _normalize(text: str) -> str:
+    for space in _NBSP:
+        text = text.replace(space, " ")
+    return _WHITESPACE.sub(" ", text).strip()
 
 
 def _strip_preposition(text: str) -> str:
@@ -22,14 +32,19 @@ def parse_query(
     text: str,
     action_variants: list[tuple[str, str]],
 ) -> ParsedQuery:
-    if not text or not text.strip():
+    original = _normalize(text)
+    if not original:
         return ParsedQuery(None, None)
 
-    original = text.strip()
     q_lower = original.lower()
 
     for action_name, display_name in action_variants:
-        for variant in (display_name.lower(), action_name.lower()):
+        for variant in (
+            _normalize(display_name).lower(),
+            _normalize(action_name).lower(),
+        ):
+            if not variant:
+                continue
             if q_lower == variant:
                 return ParsedQuery(action_name, None)
             if q_lower.startswith(variant + " "):
