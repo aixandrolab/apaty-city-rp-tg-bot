@@ -7,11 +7,13 @@ from aiogram.types import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     InlineQueryResultArticle,
+    InlineQueryResultMpeg4Gif,
     InputTextMessageContent,
 )
 
 from config import load_config
-from db import create_pending, get_all_actions, get_texts
+from db import create_pending, get_all_actions, get_media, get_texts
+from rp.captions import fit_caption
 from rp.parser import parse_query
 
 router = Router(name="inline_router")
@@ -46,13 +48,17 @@ def _render(action, author_name: str, target: str = "") -> str:
 def _instant_result(
     action,
     author_name: str,
-) -> InlineQueryResultArticle:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
+    text = _render(action, author_name)
+    media = _pick_media(action)
+    if media:
+        return _media_result(action, media, text)
     return InlineQueryResultArticle(
         id=f"instant:{action.id}:{uuid4()}",
         title=f"{action.emoji} {action.display_name}",
         description="Мгновенно, без подтверждения",
         input_message_content=InputTextMessageContent(
-            message_text=_render(action, author_name), parse_mode="HTML"
+            message_text=text, parse_mode="HTML"
         ),
     )
 
@@ -77,16 +83,43 @@ def _normalize_target(target: str) -> str:
     return target
 
 
+def _pick_media(action):
+    media = get_media(action.id)
+    return random.choice(media) if media else None
+
+
+def _media_result(
+    action,
+    media,
+    text: str,
+    reply_markup: InlineKeyboardMarkup | None = None,
+) -> InlineQueryResultMpeg4Gif:
+    return InlineQueryResultMpeg4Gif(
+        id=f"media:{action.id}:{uuid4()}",
+        mpeg4_url=media.url,
+        thumbnail_url=media.thumbnail_url,
+        mpeg4_width=media.width or None,
+        mpeg4_height=media.height or None,
+        mpeg4_duration=media.duration or None,
+        title=f"{action.emoji} {action.display_name}",
+        caption=fit_caption(text),
+        parse_mode="HTML",
+        reply_markup=reply_markup,
+    )
+
+
 def _pending_result(
     action,
     author_id: int,
     author_name: str,
-) -> InlineQueryResultArticle:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
+    media = _pick_media(action)
     pending_id = create_pending(
         action_id=action.id,
         author_id=author_id,
         author_name=author_name,
         target_username=None,
+        media_url=media.url if media else None,
     )
 
     text = (
@@ -94,6 +127,11 @@ def _pending_result(
         f"<b>{action.display_name}</b>!\n\n"
         f"<i>Кто примет вызов?</i>"
     )
+
+    if media:
+        return _media_result(
+            action, media, text, _accept_keyboard(pending_id)
+        )
 
     return InlineQueryResultArticle(
         id=f"pending:{action.id}:{uuid4()}",
@@ -110,15 +148,19 @@ def _executed_result(
     action,
     author_name: str,
     target_text: str,
-) -> InlineQueryResultArticle:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
     target = _normalize_target(target_text)
+    text = _render(action, author_name, target)
+    media = _pick_media(action)
+    if media:
+        return _media_result(action, media, text)
 
     return InlineQueryResultArticle(
         id=f"exec:{action.id}:{uuid4()}",
         title=f"{action.emoji} {action.display_name} → {target}",
         description=f"Мгновенно: {action.verb}",
         input_message_content=InputTextMessageContent(
-            message_text=_render(action, author_name, target),
+            message_text=text,
             parse_mode="HTML",
         ),
     )

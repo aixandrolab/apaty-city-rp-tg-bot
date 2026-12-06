@@ -10,6 +10,7 @@ from db import (
     get_pending,
     get_texts,
 )
+from rp.captions import fit_caption
 
 router = Router(name="callbacks_router")
 
@@ -85,11 +86,18 @@ async def _resolve(
     text = _format(template, pending.author_name, user.first_name)
 
     try:
-        await bot.edit_message_text(
-            text=text,
-            inline_message_id=callback.inline_message_id,
-            parse_mode="HTML",
-        )
+        if pending.media_url:
+            await bot.edit_message_caption(
+                caption=fit_caption(text),
+                inline_message_id=callback.inline_message_id,
+                parse_mode="HTML",
+            )
+        else:
+            await bot.edit_message_text(
+                text=text,
+                inline_message_id=callback.inline_message_id,
+                parse_mode="HTML",
+            )
     except Exception:
         await callback.answer("Не удалось обновить", show_alert=True)
         return

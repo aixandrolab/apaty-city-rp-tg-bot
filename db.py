@@ -30,6 +30,19 @@ class Pending:
     author_name: str
     target_username: str | None
     created_at: str
+    media_url: str | None = None
+
+
+@dataclass(frozen=True)
+class Media:
+    id: int
+    action_id: int
+    kind: str
+    url: str
+    thumbnail_url: str
+    width: int
+    height: int
+    duration: int
 
 
 def _connect() -> sqlite3.Connection:
@@ -71,6 +84,26 @@ def init_db() -> None:
                 FOREIGN KEY (action_id) REFERENCES actions(id)
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS action_media (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                action_id INTEGER NOT NULL,
+                kind TEXT NOT NULL DEFAULT 'mp4',
+                url TEXT NOT NULL,
+                thumbnail_url TEXT NOT NULL DEFAULT '',
+                width INTEGER NOT NULL DEFAULT 0,
+                height INTEGER NOT NULL DEFAULT 0,
+                duration INTEGER NOT NULL DEFAULT 0,
+                UNIQUE(action_id, url),
+                FOREIGN KEY (action_id) REFERENCES actions(id)
+            )
+        """)
+        pending_columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(pending)")
+        }
+        if "media_url" not in pending_columns:
+            conn.execute("ALTER TABLE pending ADD COLUMN media_url TEXT")
 
 
 def get_action_by_name(name: str) -> Action | None:
@@ -133,6 +166,36 @@ def get_texts(action_id: int, kind: str) -> list[str]:
         return [r["template"] for r in rows]
 
 
+def add_media(
+    action_id: int,
+    url: str,
+    thumbnail_url: str = "",
+    width: int = 0,
+    height: int = 0,
+    duration: int = 0,
+    kind: str = "mp4",
+) -> bool:
+    if not url:
+        return False
+    with _connect() as conn:
+        cur = conn.execute(
+            "INSERT OR IGNORE INTO action_media "
+            "(action_id, kind, url, thumbnail_url, width, height, duration) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (action_id, kind, url, thumbnail_url, width, height, duration),
+        )
+        return cur.rowcount > 0
+
+
+def get_media(action_id: int) -> list[Media]:
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT * FROM action_media WHERE action_id = ? ORDER BY id",
+            (action_id,),
+        ).fetchall()
+        return [Media(**dict(r)) for r in rows]
+
+
 def cleanup_pending() -> None:
     threshold = (
         datetime.utcnow() - timedelta(hours=PENDING_TTL_HOURS)
@@ -148,19 +211,22 @@ def create_pending(
     author_id: int,
     author_name: str,
     target_username: str | None,
+    media_url: str | None = None,
 ) -> int:
     cleanup_pending()
     with _connect() as conn:
         cur = conn.execute(
             "INSERT INTO pending "
-            "(action_id, author_id, author_name, target_username, created_at) "
-            "VALUES (?, ?, ?, ?, ?)",
+            "(action_id, author_id, author_name, target_username, "
+            "created_at, media_url) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
             (
                 action_id,
                 author_id,
                 author_name,
                 target_username,
                 datetime.utcnow().isoformat(),
+                media_url,
             ),
         )
         return cur.lastrowid

@@ -18,6 +18,7 @@ class Config:
     repository: str = "https://github.com/aixandrolab/apaty-city-rp-tg-bot"
     license: str = "BSD 3-Clause"
     channel_url: str = CHANNEL_URL_PLACEHOLDER
+    tenor_api_key: str = ""
 
 
 def load_config() -> Config:
@@ -25,4 +26,8 @@ def load_config() -> Config:
     if not token:
         raise ValueError("BOT_TOKEN не найден в переменных окружения (.env)")
     channel_url = os.getenv("CHANNEL_URL") or CHANNEL_URL_PLACEHOLDER
-    return Config(bot_token=token, channel_url=channel_url)
+    return Config(
+        bot_token=token,
+        channel_url=channel_url,
+        tenor_api_key=os.getenv("TENOR_API_KEY", ""),
+    )
