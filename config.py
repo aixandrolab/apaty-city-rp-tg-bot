@@ -20,6 +20,7 @@ class Config:
     channel_url: str = CHANNEL_URL_PLACEHOLDER
     tenor_api_key: str = ""
     giphy_api_key: str = ""
+    inline_media_mode: str = "both"
 
 
 def load_config() -> Config:
@@ -32,4 +33,5 @@ def load_config() -> Config:
         channel_url=channel_url,
         tenor_api_key=os.getenv("TENOR_API_KEY", ""),
         giphy_api_key=os.getenv("GIPHY_API_KEY", ""),
+        inline_media_mode=os.getenv("INLINE_MEDIA_MODE") or "both",
     )
