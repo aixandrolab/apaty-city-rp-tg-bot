@@ -32,6 +32,17 @@ def _fallback(action, kind: str) -> str:
     )
 
 
+def _pick_template(action, kind: str) -> str:
+    if kind == "success":
+        funny = get_texts(action.id, "funny")
+        if funny and random.random() < 0.3:
+            return random.choice(funny)
+    pool = get_texts(action.id, kind)
+    if pool:
+        return random.choice(pool)
+    return _fallback(action, kind)
+
+
 async def _resolve(
     callback: types.CallbackQuery,
     bot: Bot,
@@ -45,22 +56,17 @@ async def _resolve(
 
     pending = get_pending(pending_id)
     if not pending:
-        await callback.answer(
-            "Действие устарело", show_alert=True
-        )
+        await callback.answer("Действие устарело", show_alert=True)
         return
 
     user = callback.from_user
 
     if user.id == pending.author_id:
-        await callback.answer(
-            "Нельзя применить к себе", show_alert=True
-        )
+        await callback.answer("Нельзя применить к себе", show_alert=True)
         return
 
     if pending.target_username and (
-        (user.username or "").lower()
-        != pending.target_username.lower()
+        (user.username or "").lower() != pending.target_username.lower()
     ):
         await callback.answer(
             f"Это действие для @{pending.target_username}",
@@ -73,10 +79,7 @@ async def _resolve(
         await callback.answer("Действие не найдено", show_alert=True)
         return
 
-    texts = get_texts(action.id, kind)
-    template = (
-        random.choice(texts) if texts else _fallback(action, kind)
-    )
+    template = _pick_template(action, kind)
     text = _format(template, pending.author_name, user.first_name)
 
     try:
@@ -86,9 +89,7 @@ async def _resolve(
             parse_mode="HTML",
         )
     except Exception:
-        await callback.answer(
-            "Не удалось обновить", show_alert=True
-        )
+        await callback.answer("Не удалось обновить", show_alert=True)
         return
 
     delete_pending(pending_id)
