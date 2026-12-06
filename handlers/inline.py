@@ -204,11 +204,12 @@ def _pending_media(
 def _pending_results(action, author_id: int, author_name: str) -> list:
     mode = _mode()
     media = _pick_media(action)
+    thumb = media if mode == MODE_ARTICLE else None
     results = []
 
     if mode in (MODE_ARTICLE, MODE_BOTH):
         results.append(
-            _pending_article(action, author_id, author_name, media)
+            _pending_article(action, author_id, author_name, thumb)
         )
     if media and mode in (MODE_MEDIA, MODE_BOTH):
         title = f"{action.emoji} {action.display_name}"
@@ -223,6 +224,7 @@ def _pending_results(action, author_id: int, author_name: str) -> list:
 def _instant_results(action, author_name: str) -> list:
     mode = _mode()
     media = _pick_media(action)
+    thumb = media if mode == MODE_ARTICLE else None
     text = _render(action, author_name)
     results = []
 
@@ -235,7 +237,7 @@ def _instant_results(action, author_name: str) -> list:
                 "Мгновенно, без подтверждения",
                 text,
                 None,
-                media,
+                thumb,
             )
         )
     if media and mode in (MODE_MEDIA, MODE_BOTH):
@@ -255,6 +257,7 @@ def _executed_results(
     target = _normalize_target(target_text)
     text = _render(action, author_name, target)
     media = _pick_media(action)
+    thumb = media if mode == MODE_ARTICLE else None
     title = f"{action.emoji} {action.display_name} → {target}"
     results = []
 
@@ -267,7 +270,7 @@ def _executed_results(
                 f"Мгновенно: {action.verb}",
                 text,
                 None,
-                media,
+                thumb,
             )
         )
     if media and mode in (MODE_MEDIA, MODE_BOTH):

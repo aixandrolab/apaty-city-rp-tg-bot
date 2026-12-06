@@ -2,7 +2,7 @@ from aiogram import Router, types
 from aiogram.filters import Command
 
 from config import load_config
-from db import get_all_actions
+from db import count_media, get_all_actions
 from rp.categories import CATEGORIES
 
 router = Router(name="about_router")
@@ -13,6 +13,7 @@ async def cmd_about(message: types.Message) -> None:
     config = load_config()
     total = len(get_all_actions())
     categories = len(CATEGORIES)
+    media = count_media()
 
     await message.answer(
         text=(
@@ -29,14 +30,36 @@ async def cmd_about(message: types.Message) -> None:
             "иногда нет, а иногда получается совсем нелепо."
             "</blockquote>\n\n"
 
+            "<b>Как вызывать</b>\n"
+            "<blockquote>"
+            "<code>@бот снежок</code> — карточка с кнопками "
+            "«Принять/Отклонить»\n"
+            "<code>@бот снежок @username</code> — сразу, без кнопок\n"
+            "<code>@бот апатисити</code> — ссылка на канал, тоже сразу\n\n"
+            "С гифкой: набери название действия целиком, например "
+            "<code>@бот снежок</code> или <code>@бот дать пять</code>. "
+            "В списке будет две карточки — первая отправит текст "
+            "одним тапом, вторая с пометкой «с гифкой» — медиа."
+            "</blockquote>\n\n"
+
             "<b>Статистика</b>\n"
             f"• Действий: <b>{total}</b>\n"
             f"• Категорий: <b>{categories}</b>\n"
+            f"• Гифок: <b>{media}</b>\n"
             "• Исходов на действие: <b>11</b> "
             "<i>(7 успех, 2 отказ, 2 нелепых)</i>\n"
             "• Хранилище: SQLite (локально)\n\n"
 
-            "<b>Что нового в 1.0.1</b>\n"
+            "<b>Что нового в 1.1.0</b>\n"
+            "<blockquote>"
+            "• Гифки для всех действий, по две на каждое\n"
+            "• Команда <code>апатисити</code> со ссылкой на канал\n"
+            "• Ссылка на канал в конце <code>/about</code>\n"
+            "• Название действия можно писать с пробелом: «дать пять»\n"
+            "• Выбор вида inline-результатов: текст или гифка"
+            "</blockquote>\n\n"
+
+            "<b>Что было в 1.0.1</b>\n"
             "<blockquote>"
             "• 5 новых действий: звёзды, стихи, прятки, поздравление, "
             "жужжание на ухо\n"

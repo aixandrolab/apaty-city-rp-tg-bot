@@ -204,6 +204,12 @@ def delete_media(action_id: int) -> int:
         return cur.rowcount
 
 
+def count_media() -> int:
+    with _connect() as conn:
+        row = conn.execute("SELECT COUNT(*) FROM action_media").fetchone()
+        return int(row[0])
+
+
 def cleanup_pending() -> None:
     threshold = (
         datetime.utcnow() - timedelta(hours=PENDING_TTL_HOURS)

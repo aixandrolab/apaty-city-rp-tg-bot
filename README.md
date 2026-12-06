@@ -1,4 +1,4 @@
-# ApatyCity RP <sup>v1.0.0</sup>
+# ApatyCity RP <sup>v1.1.0</sup>
 
 ---
 
