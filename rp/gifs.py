@@ -1,8 +1,6 @@
 import argparse
 import asyncio
-import json
 import logging
-from pathlib import Path
 
 import aiohttp
 
@@ -12,13 +10,14 @@ from db import (
     delete_media,
     get_action_by_name,
     get_media,
+    load_gif_links,
+    media_from_link,
 )
 
 logger = logging.getLogger(__name__)
 
 TENOR_SEARCH_URL = "https://tenor.googleapis.com/v2/search"
 GIPHY_SEARCH_URL = "https://api.giphy.com/v1/gifs/search"
-LINKS_PATH = Path(__file__).parent.parent / "gif_links.json"
 TIMEOUT_SECONDS = 10
 LIMIT_PER_QUERY = 8
 MEDIA_PER_ACTION = 2
@@ -101,41 +100,20 @@ SEARCH_QUERIES: dict[str, tuple[str, ...]] = {
 }
 
 
-def _kind(url: str) -> str:
-    return "mp4" if url.lower().split("?")[0].endswith(".mp4") else "gif"
-
-
-def _to_media(
+def _mapped(
     url: str,
     thumbnail_url: str = "",
     width: int = 0,
     height: int = 0,
     duration: int = 0,
 ) -> dict | None:
-    if not url:
-        return None
-    return {
-        "kind": _kind(url),
+    return media_from_link({
         "url": url,
-        "thumbnail_url": thumbnail_url or url,
+        "thumbnail_url": thumbnail_url,
         "width": width,
         "height": height,
         "duration": duration,
-    }
-
-
-def _manual_media(entry) -> dict | None:
-    if isinstance(entry, str):
-        return _to_media(entry)
-    if isinstance(entry, dict):
-        return _to_media(
-            str(entry.get("url") or ""),
-            str(entry.get("thumbnail_url") or ""),
-            int(entry.get("width") or 0),
-            int(entry.get("height") or 0),
-            int(entry.get("duration") or 0),
-        )
-    return None
+    })
 
 
 def _tenor_media(item: dict) -> dict | None:
@@ -144,7 +122,7 @@ def _tenor_media(item: dict) -> dict | None:
     thumb = formats.get("tinygif") or formats.get("gif") or {}
     dims = mp4.get("dims") or []
 
-    return _to_media(
+    return _mapped(
         str(mp4.get("url") or ""),
         str(thumb.get("url") or ""),
         int(dims[0]) if len(dims) > 0 else 0,
@@ -159,30 +137,12 @@ def _giphy_media(item: dict) -> dict | None:
     mp4 = original.get("mp4") or (images.get("original_mp4") or {}).get("mp4")
     preview = images.get("preview_gif") or images.get("fixed_width") or {}
 
-    return _to_media(
+    return _mapped(
         str(mp4 or original.get("url") or ""),
         str(preview.get("url") or ""),
         int(original.get("width") or 0),
         int(original.get("height") or 0),
     )
-
-
-def load_manual_links() -> dict[str, list]:
-    if not LINKS_PATH.exists():
-        return {}
-    try:
-        payload = json.loads(LINKS_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        logger.warning("gif_links.json is not readable: %s", exc)
-        return {}
-    if not isinstance(payload, dict):
-        logger.warning("gif_links.json must contain an object")
-        return {}
-    return {
-        str(name): entries
-        for name, entries in payload.items()
-        if isinstance(entries, list)
-    }
 
 
 def _provider() -> tuple[str, str] | None:
@@ -251,7 +211,7 @@ def _store(action, media: dict) -> bool:
 
 
 async def preload_gifs(force: bool = False) -> int:
-    manual = load_manual_links()
+    manual = load_gif_links()
     provider = _provider()
 
     if provider is None and not any(manual.values()):
@@ -278,7 +238,7 @@ async def preload_gifs(force: bool = False) -> int:
             for entry in manual.get(action_name) or []:
                 if added >= MEDIA_PER_ACTION:
                     break
-                media = _manual_media(entry)
+                media = media_from_link(entry)
                 if media and _store(action, media):
                     added += 1
 

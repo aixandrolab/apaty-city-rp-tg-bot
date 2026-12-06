@@ -1,9 +1,11 @@
+import json
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
 
 DB_PATH = Path(__file__).parent / "rp.db"
+LINKS_PATH = Path(__file__).parent / "gif_links.json"
 PENDING_TTL_HOURS = 24
 
 
@@ -208,6 +210,74 @@ def count_media() -> int:
     with _connect() as conn:
         row = conn.execute("SELECT COUNT(*) FROM action_media").fetchone()
         return int(row[0])
+
+
+def media_kind(url: str) -> str:
+    return "mp4" if url.lower().split("?")[0].endswith(".mp4") else "gif"
+
+
+def media_from_link(link) -> dict | None:
+    if isinstance(link, str):
+        url, thumbnail_url, width, height, duration = link, "", 0, 0, 0
+    elif isinstance(link, dict):
+        url = str(link.get("url") or "")
+        thumbnail_url = str(link.get("thumbnail_url") or "")
+        width = int(link.get("width") or 0)
+        height = int(link.get("height") or 0)
+        duration = int(link.get("duration") or 0)
+    else:
+        return None
+
+    if not url:
+        return None
+    return {
+        "kind": media_kind(url),
+        "url": url,
+        "thumbnail_url": thumbnail_url or url,
+        "width": width,
+        "height": height,
+        "duration": duration,
+    }
+
+
+def load_gif_links(path: Path | None = None) -> dict[str, list]:
+    source = path or LINKS_PATH
+    if not source.exists():
+        return {}
+    try:
+        payload = json.loads(source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(payload, dict):
+        return {}
+    return {
+        str(name): links
+        for name, links in payload.items()
+        if isinstance(links, list)
+    }
+
+
+def seed_media(path: Path | None = None) -> int:
+    added = 0
+    for action_name, links in load_gif_links(path).items():
+        action = get_action_by_name(action_name)
+        if not action:
+            continue
+        for link in links:
+            media = media_from_link(link)
+            if not media:
+                continue
+            if add_media(
+                action_id=action.id,
+                url=media["url"],
+                thumbnail_url=media["thumbnail_url"],
+                width=media["width"],
+                height=media["height"],
+                duration=media["duration"],
+                kind=media["kind"],
+            ):
+                added += 1
+    return added
 
 
 def cleanup_pending() -> None:

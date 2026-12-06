@@ -4,7 +4,7 @@ import logging
 from aiogram import Bot, Dispatcher
 
 from config import load_config
-from db import init_db
+from db import init_db, seed_media
 from handlers import routers
 from rp.seed import seed_actions
 
@@ -14,6 +14,8 @@ async def main() -> None:
 
     init_db()
     seed_actions()
+    media = seed_media()
+    logging.info("Seeded %s media rows", media)
 
     config = load_config()
     bot = Bot(token=config.bot_token)
