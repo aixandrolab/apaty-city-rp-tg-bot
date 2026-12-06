@@ -7,6 +7,7 @@ from aiogram.types import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     InlineQueryResultArticle,
+    InlineQueryResultGif,
     InlineQueryResultMpeg4Gif,
     InputTextMessageContent,
 )
@@ -48,7 +49,7 @@ def _render(action, author_name: str, target: str = "") -> str:
 def _instant_result(
     action,
     author_name: str,
-) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif | InlineQueryResultGif:
     text = _render(action, author_name)
     media = _pick_media(action)
     if media:
@@ -93,16 +94,33 @@ def _media_result(
     media,
     text: str,
     reply_markup: InlineKeyboardMarkup | None = None,
-) -> InlineQueryResultMpeg4Gif:
+) -> InlineQueryResultMpeg4Gif | InlineQueryResultGif:
+    caption = fit_caption(text)
+    thumbnail_url = media.thumbnail_url or media.url
+
+    if media.kind == "gif":
+        return InlineQueryResultGif(
+            id=f"media:{action.id}:{uuid4()}",
+            gif_url=media.url,
+            thumbnail_url=thumbnail_url,
+            gif_width=media.width or None,
+            gif_height=media.height or None,
+            gif_duration=media.duration or None,
+            title=f"{action.emoji} {action.display_name}",
+            caption=caption,
+            parse_mode="HTML",
+            reply_markup=reply_markup,
+        )
+
     return InlineQueryResultMpeg4Gif(
         id=f"media:{action.id}:{uuid4()}",
         mpeg4_url=media.url,
-        thumbnail_url=media.thumbnail_url,
+        thumbnail_url=thumbnail_url,
         mpeg4_width=media.width or None,
         mpeg4_height=media.height or None,
         mpeg4_duration=media.duration or None,
         title=f"{action.emoji} {action.display_name}",
-        caption=fit_caption(text),
+        caption=caption,
         parse_mode="HTML",
         reply_markup=reply_markup,
     )
@@ -112,7 +130,7 @@ def _pending_result(
     action,
     author_id: int,
     author_name: str,
-) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif | InlineQueryResultGif:
     media = _pick_media(action)
     pending_id = create_pending(
         action_id=action.id,
@@ -148,7 +166,7 @@ def _executed_result(
     action,
     author_name: str,
     target_text: str,
-) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif:
+) -> InlineQueryResultArticle | InlineQueryResultMpeg4Gif | InlineQueryResultGif:
     target = _normalize_target(target_text)
     text = _render(action, author_name, target)
     media = _pick_media(action)

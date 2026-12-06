@@ -19,6 +19,7 @@ class Config:
     license: str = "BSD 3-Clause"
     channel_url: str = CHANNEL_URL_PLACEHOLDER
     tenor_api_key: str = ""
+    giphy_api_key: str = ""
 
 
 def load_config() -> Config:
@@ -30,4 +31,5 @@ def load_config() -> Config:
         bot_token=token,
         channel_url=channel_url,
         tenor_api_key=os.getenv("TENOR_API_KEY", ""),
+        giphy_api_key=os.getenv("GIPHY_API_KEY", ""),
     )
