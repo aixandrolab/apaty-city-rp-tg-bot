@@ -196,6 +196,14 @@ def get_media(action_id: int) -> list[Media]:
         return [Media(**dict(r)) for r in rows]
 
 
+def delete_media(action_id: int) -> int:
+    with _connect() as conn:
+        cur = conn.execute(
+            "DELETE FROM action_media WHERE action_id = ?", (action_id,)
+        )
+        return cur.rowcount
+
+
 def cleanup_pending() -> None:
     threshold = (
         datetime.utcnow() - timedelta(hours=PENDING_TTL_HOURS)

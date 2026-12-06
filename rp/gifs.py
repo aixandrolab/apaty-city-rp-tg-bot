@@ -1,3 +1,4 @@
+import argparse
 import asyncio
 import json
 import logging
@@ -6,7 +7,12 @@ from pathlib import Path
 import aiohttp
 
 from config import load_config
-from db import add_media, get_action_by_name, get_media
+from db import (
+    add_media,
+    delete_media,
+    get_action_by_name,
+    get_media,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -199,6 +205,8 @@ async def preload_gifs(force: bool = False) -> int:
                 continue
             if not force and len(get_media(action.id)) >= MEDIA_PER_ACTION:
                 continue
+            if force:
+                delete_media(action.id)
 
             added = 0
             for entry in manual.get(action_name) or []:
@@ -232,8 +240,18 @@ async def preload_gifs(force: bool = False) -> int:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Preload action media from manual links or a provider"
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="replace media that is already stored for an action",
+    )
+    args = parser.parse_args()
+
     logging.basicConfig(level=logging.INFO)
-    added = asyncio.run(preload_gifs())
+    added = asyncio.run(preload_gifs(force=args.force))
     print(f"media rows added: {added}")
 
 

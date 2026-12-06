@@ -1,7 +1,82 @@
 {
-  "обнять": [],
-  "снежок": [],
-  "поцеловать": [],
-  "станцевать": [],
-  "дать_пять": []
+  "обнять": [
+    {
+      "url": "https://media.tenor.com/X6YT2FsV3bAAAAPo/cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/X6YT2FsV3bAAAAAM/cat.gif",
+      "width": 498,
+      "height": 382,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/ZWnVRfAnxOcAAAPo/miss-you.mp4",
+      "thumbnail_url": "https://media.tenor.com/ZWnVRfAnxOcAAAAM/miss-you.gif",
+      "width": 164,
+      "height": 294,
+      "duration": 6
+    }
+  ],
+  "снежок": [
+    {
+      "url": "https://media.tenor.com/xhXskES3PNwAAAPo/snow-fort-snowball-fight.mp4",
+      "thumbnail_url": "https://media.tenor.com/xhXskES3PNwAAAAM/snow-fort-snowball-fight.gif",
+      "width": 480,
+      "height": 360,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/TCLGzm8g1jsAAAPo/dumb-and-dumber-jeff-daniels.mp4",
+      "thumbnail_url": "https://media.tenor.com/TCLGzm8g1jsAAAAM/dumb-and-dumber-jeff-daniels.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 3
+    }
+  ],
+  "поцеловать": [
+    {
+      "url": "https://media.tenor.com/VcR7PqtHqkkAAAPo/besos.mp4",
+      "thumbnail_url": "https://media.tenor.com/VcR7PqtHqkkAAAAM/besos.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 2
+    },
+    {
+      "url": "https://media.tenor.com/LH2g7V4-H4kAAAPo/kiss-lip-kiss.mp4",
+      "thumbnail_url": "https://media.tenor.com/LH2g7V4-H4kAAAAM/kiss-lip-kiss.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "станцевать": [
+    {
+      "url": "https://media.tenor.com/aoxiQ5q3ufYAAAPo/kh%C3%B3c.mp4",
+      "thumbnail_url": "https://media.tenor.com/aoxiQ5q3ufYAAAAM/kh%C3%B3c.gif",
+      "width": 166,
+      "height": 162,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/wJN0KILbzvAAAAPo/scuba-celebrate.mp4",
+      "thumbnail_url": "https://media.tenor.com/wJN0KILbzvAAAAAM/scuba-celebrate.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "дать_пять": [
+    {
+      "url": "https://media.tenor.com/HozyHCAac-kAAAPo/high-five-patrick-star.mp4",
+      "thumbnail_url": "https://media.tenor.com/HozyHCAac-kAAAAM/high-five-patrick-star.gif",
+      "width": 498,
+      "height": 282,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/GhgBLbxm1OUAAAPo/the-office-michael-scott.mp4",
+      "thumbnail_url": "https://media.tenor.com/GhgBLbxm1OUAAAAM/the-office-michael-scott.gif",
+      "width": 352,
+      "height": 180,
+      "duration": 1
+    }
+  ]
 }
