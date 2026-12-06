@@ -10,12 +10,51 @@ from aiogram.types import (
     InputTextMessageContent,
 )
 
+from config import load_config
 from db import create_pending, get_all_actions, get_texts
 from rp.parser import parse_query
 
 router = Router(name="inline_router")
 
 PAGE_SIZE = 40
+
+
+def _channel_url() -> str:
+    return load_config().channel_url
+
+
+def _render(action, author_name: str, target: str = "") -> str:
+    texts = get_texts(action.id, "success")
+    author = html.escape(author_name)
+    safe_target = html.escape(target)
+
+    if texts:
+        return random.choice(texts).format(
+            author=author,
+            target=safe_target,
+            channel=_channel_url(),
+        )
+
+    if safe_target:
+        return (
+            f"{action.emoji} <b>{author}</b> {action.verb} "
+            f"в <b>{safe_target}</b>!"
+        )
+    return f"{action.emoji} <b>{author}</b> {action.verb}"
+
+
+def _instant_result(
+    action,
+    author_name: str,
+) -> InlineQueryResultArticle:
+    return InlineQueryResultArticle(
+        id=f"instant:{action.id}:{uuid4()}",
+        title=f"{action.emoji} {action.display_name}",
+        description="Мгновенно, без подтверждения",
+        input_message_content=InputTextMessageContent(
+            message_text=_render(action, author_name), parse_mode="HTML"
+        ),
+    )
 
 
 def _accept_keyboard(pending_id: int) -> InlineKeyboardMarkup:
@@ -73,26 +112,14 @@ def _executed_result(
     target_text: str,
 ) -> InlineQueryResultArticle:
     target = _normalize_target(target_text)
-    texts = get_texts(action.id, "success")
-
-    if texts:
-        template = random.choice(texts)
-        message = template.format(
-            author=html.escape(author_name),
-            target=html.escape(target),
-        )
-    else:
-        message = (
-            f"{action.emoji} <b>{html.escape(author_name)}</b> "
-            f"{action.verb} в <b>{html.escape(target)}</b>!"
-        )
 
     return InlineQueryResultArticle(
         id=f"exec:{action.id}:{uuid4()}",
         title=f"{action.emoji} {action.display_name} → {target}",
         description=f"Мгновенно: {action.verb}",
         input_message_content=InputTextMessageContent(
-            message_text=message, parse_mode="HTML"
+            message_text=_render(action, author_name, target),
+            parse_mode="HTML",
         ),
     )
 
@@ -110,7 +137,9 @@ async def _send_action_page(
 
     chunk = all_actions[offset: offset + PAGE_SIZE]
     results = [
-        _pending_result(action, user.id, user.first_name)
+        _instant_result(action, user.first_name)
+        if not action.requires_accept
+        else _pending_result(action, user.id, user.first_name)
         for action in chunk
     ]
     next_offset = (
@@ -154,7 +183,9 @@ async def inline_rp_handler(inline_query: types.InlineQuery) -> None:
         )
         return
 
-    if parsed.target_text:
+    if not action.requires_accept:
+        result = _instant_result(action, user.first_name)
+    elif parsed.target_text:
         result = _executed_result(
             action, user.first_name, parsed.target_text
         )

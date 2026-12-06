@@ -3,6 +3,7 @@ import random
 
 from aiogram import Bot, Router, types
 
+from config import load_config
 from db import (
     delete_pending,
     get_action_by_id,
@@ -17,6 +18,7 @@ def _format(template: str, author: str, target: str) -> str:
     return template.format(
         author=html.escape(author),
         target=html.escape(target),
+        channel=load_config().channel_url,
     )
 
 

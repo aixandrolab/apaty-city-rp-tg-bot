@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+CHANNEL_URL_PLACEHOLDER = "https://t.me/ApatyCity"
+
 
 @dataclass(frozen=True)
 class Config:
@@ -15,10 +17,12 @@ class Config:
     author_github: str = "https://github.com/aixandrolab"
     repository: str = "https://github.com/aixandrolab/apaty-city-rp-tg-bot"
     license: str = "BSD 3-Clause"
+    channel_url: str = CHANNEL_URL_PLACEHOLDER
 
 
 def load_config() -> Config:
     token = os.getenv("BOT_TOKEN")
     if not token:
         raise ValueError("BOT_TOKEN не найден в переменных окружения (.env)")
-    return Config(bot_token=token)
+    channel_url = os.getenv("CHANNEL_URL") or CHANNEL_URL_PLACEHOLDER
+    return Config(bot_token=token, channel_url=channel_url)

@@ -54,7 +54,10 @@ async def cmd_about(message: types.Message) -> None:
             f"<a href=\"{config.repository}\">{config.repository}</a>\n\n"
 
             f"<b>Лицензия</b>\n"
-            f"{config.license}"
+            f"{config.license}\n\n"
+
+            "<b>Канал</b>\n"
+            f"<a href=\"{config.channel_url}\">АпатиСити</a>"
         ),
         parse_mode="HTML",
         disable_web_page_preview=True,
