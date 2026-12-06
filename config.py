@@ -10,7 +10,7 @@ load_dotenv()
 class Config:
     bot_token: str
     bot_name: str = "ApatyCity RP"
-    version: str = "1.0.0"
+    version: str = "1.0.1"
     author: str = "Alexander Suvorov"
     author_github: str = "https://github.com/aixandrolab"
     repository: str = "https://github.com/aixandrolab/apaty-city-rp-tg-bot"
