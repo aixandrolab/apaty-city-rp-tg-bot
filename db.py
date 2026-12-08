@@ -173,6 +173,27 @@ def add_action(
         )
 
 
+def update_action(
+    name: str,
+    emoji: str,
+    verb: str,
+    requires_accept: int,
+    requires_target: int,
+) -> None:
+    with _connect() as conn:
+        conn.execute(
+            "UPDATE actions SET emoji = ?, verb = ?, requires_accept = ?, "
+            "requires_target = ? WHERE name = ?",
+            (
+                emoji,
+                verb,
+                requires_accept,
+                requires_target,
+                name.lower(),
+            ),
+        )
+
+
 def add_text(action_id: int, kind: str, template: str) -> None:
     with _connect() as conn:
         conn.execute(

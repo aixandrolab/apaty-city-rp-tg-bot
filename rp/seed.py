@@ -1,4 +1,10 @@
-from db import add_action, add_text, get_action_by_name, get_texts
+from db import (
+    add_action,
+    add_text,
+    get_action_by_name,
+    get_texts,
+    update_action,
+)
 
 
 DEFAULT_ACTIONS = [
@@ -2324,6 +2330,7 @@ def seed_actions() -> None:
     for name, emoji, verb, requires_accept, *rest in DEFAULT_ACTIONS:
         requires_target = rest[0] if rest else 1
         add_action(name, emoji, verb, requires_accept, requires_target)
+        update_action(name, emoji, verb, requires_accept, requires_target)
 
     for name, texts in TEXTS.items():
         action = get_action_by_name(name)
