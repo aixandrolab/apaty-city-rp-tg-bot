@@ -87,6 +87,18 @@ async def cmd_help(message: types.Message) -> None:
         "5. Сообщение превратится в случайную сценку"
         "</blockquote>\n\n"
 
+        "<b>🧘 Действие для одного</b>\n"
+        "<blockquote>"
+        "Часть действий ничего не требует от других — человек делает "
+        "их сам:\n"
+        "<code>@бот выпить кофе</code>\n"
+        "<code>@бот съесть мандарин</code>\n"
+        "<code>@бот запутаться в гирлянде</code>\n"
+        "<code>@бот вздремнуть</code>\n\n"
+        "Такие действия срабатывают сразу: без кнопок и без цели. "
+        "Если дописать @username, действие всё равно случится с тобой."
+        "</blockquote>\n\n"
+
         "<b>🎯 Сразу с целью</b>\n"
         "<blockquote>"
         "Укажи цель — и действие сработает <b>мгновенно</b>, "
@@ -120,6 +132,17 @@ async def cmd_help(message: types.Message) -> None:
         "именем."
         "</blockquote>\n\n"
 
+        "<b>🎄 Праздничные наборы</b>\n"
+        "<blockquote>"
+        "Зимние и праздничные сценки собраны отдельно:\n"
+        "<code>@бот нарядить ёлку</code>\n"
+        "<code>@бот выпить какао</code>\n"
+        "<code>@бот бросить мишурой @username</code>\n"
+        "<code>@бот подарить валентинку @username</code>\n\n"
+        "Смотри категории «🎄 Зима и праздники» и "
+        "«🎈 Другие праздники» ниже."
+        "</blockquote>\n\n"
+
         "<b>📣 Ссылка на канал</b>\n"
         "<blockquote>"
         "<code>@бот апатисити</code> — сразу пришлёт ссылку на канал, "
@@ -147,7 +170,7 @@ async def cmd_help(message: types.Message) -> None:
         "<blockquote>"
         "/start — приветствие\n"
         "/help — это руководство\n"
-        "/actions — все действия с описанием\n"
+        "/actions — все действия по категориям с описанием\n"
         "/about — версия и информация о боте\n"
         "/test — проверка живости"
         "</blockquote>\n\n"
@@ -174,9 +197,13 @@ async def cmd_help(message: types.Message) -> None:
 async def cmd_actions(message: types.Message) -> None:
     by_name = {a.name: a for a in get_all_actions()}
 
+    total = len(get_all_actions())
     header = (
         "🎭 <b>Все действия ApatyCity RP</b>\n"
-        "<i>Нажми на блок — он раскроется</i>\n\n"
+        f"<i>Всего {total}, нажми на блок — он раскроется</i>\n\n"
+        "🧘 <b>Для себя</b> — одиночные, без цели и кнопок\n"
+        "🎄 <b>Зима и праздники</b> — новогодние сценки\n"
+        "🎈 <b>Другие праздники</b> — валентинка, первое апреля, пасха\n\n"
     )
 
     blocks = [
