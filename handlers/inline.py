@@ -293,13 +293,18 @@ def _page_result(action, user: types.User):
 
     if not action.requires_accept:
         text = _render(action, user.first_name)
+        description = (
+            "Мгновенно: действие для одного"
+            if action.is_solo
+            else "Мгновенно, без подтверждения"
+        )
         if use_media:
             return _media_result(action, media, text)
         return _article_result(
             f"instant:{action.id}:{uuid4()}",
             action,
             f"{action.emoji} {action.display_name}",
-            "Мгновенно, без подтверждения",
+            description,
             text,
             None,
             media,
@@ -368,6 +373,8 @@ async def inline_rp_handler(inline_query: types.InlineQuery) -> None:
         return
 
     if not action.requires_accept:
+        results = _instant_results(action, user.first_name)
+    elif action.is_solo and parsed.target_text:
         results = _instant_results(action, user.first_name)
     elif parsed.target_text:
         results = _executed_results(

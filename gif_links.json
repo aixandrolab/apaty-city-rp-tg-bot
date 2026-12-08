@@ -1134,5 +1134,101 @@
       "height": 640,
       "duration": 3
     }
+  ],
+  "выпить_кофе": [
+    {
+      "url": "https://media.tenor.com/JDoVWuQwwk4AAAPo/coffee-cup-of-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/JDoVWuQwwk4AAAAM/coffee-cup-of-coffee.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/yvPktveG_7MAAAPo/sleepy-cat-morning-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/yvPktveG_7MAAAAM/sleepy-cat-morning-coffee.gif",
+      "width": 336,
+      "height": 498,
+      "duration": 6
+    }
+  ],
+  "выпить_чай": [
+    {
+      "url": "https://media.tenor.com/K3eI2NAG7o0AAAPo/tea.mp4",
+      "thumbnail_url": "https://media.tenor.com/K3eI2NAG7o0AAAAM/tea.gif",
+      "width": 640,
+      "height": 336,
+      "duration": 1
+    },
+    {
+      "url": "https://media.tenor.com/P5fMSOBS8mkAAAPo/milk-and-mocha-tea-time.mp4",
+      "thumbnail_url": "https://media.tenor.com/P5fMSOBS8mkAAAAM/milk-and-mocha-tea-time.gif",
+      "width": 498,
+      "height": 330,
+      "duration": 3
+    }
+  ],
+  "перекусить": [
+    {
+      "url": "https://media.tenor.com/LJtMw0AjIbsAAAPo/champagne-barbie-cookie-monster.mp4",
+      "thumbnail_url": "https://media.tenor.com/LJtMw0AjIbsAAAAM/champagne-barbie-cookie-monster.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/OmlaNnEZHLUAAAPo/insomnia-cookies-chocolate-chunk-cookies.mp4",
+      "thumbnail_url": "https://media.tenor.com/OmlaNnEZHLUAAAAM/insomnia-cookies-chocolate-chunk-cookies.gif",
+      "width": 282,
+      "height": 498,
+      "duration": 1
+    }
+  ],
+  "приготовить_кофе": [
+    {
+      "url": "https://media.tenor.com/JDoVWuQwwk4AAAPo/coffee-cup-of-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/JDoVWuQwwk4AAAAM/coffee-cup-of-coffee.gif",
+      "width": 400,
+      "height": 400,
+      "duration": 4
+    },
+    {
+      "url": "https://media.tenor.com/yvPktveG_7MAAAPo/sleepy-cat-morning-coffee.mp4",
+      "thumbnail_url": "https://media.tenor.com/yvPktveG_7MAAAAM/sleepy-cat-morning-coffee.gif",
+      "width": 336,
+      "height": 498,
+      "duration": 6
+    }
+  ],
+  "вздремнуть": [
+    {
+      "url": "https://media.tenor.com/OmoSg-LpvMYAAAPo/cat-drinda.mp4",
+      "thumbnail_url": "https://media.tenor.com/OmoSg-LpvMYAAAAM/cat-drinda.gif",
+      "width": 374,
+      "height": 498,
+      "duration": 5
+    },
+    {
+      "url": "https://media.tenor.com/LaguzxGM1xgAAAPo/kawaii-cat.mp4",
+      "thumbnail_url": "https://media.tenor.com/LaguzxGM1xgAAAAM/kawaii-cat.gif",
+      "width": 320,
+      "height": 320,
+      "duration": 1
+    }
+  ],
+  "посидеть_в_тишине": [
+    {
+      "url": "https://media.tenor.com/qeJfgh7IsGoAAAPo/i-love-you-so-much-together.mp4",
+      "thumbnail_url": "https://media.tenor.com/qeJfgh7IsGoAAAAM/i-love-you-so-much-together.gif",
+      "width": 498,
+      "height": 498,
+      "duration": 3
+    },
+    {
+      "url": "https://media.tenor.com/iu4_Iszr_EIAAAPo/sitting-on-a-pier.mp4",
+      "thumbnail_url": "https://media.tenor.com/iu4_Iszr_EIAAAAM/sitting-on-a-pier.gif",
+      "width": 360,
+      "height": 420,
+      "duration": 8
+    }
   ]
 }

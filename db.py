@@ -18,10 +18,15 @@ class Action:
     accept_verb: str
     requires_accept: int
     enabled: int
+    requires_target: int = 1
 
     @property
     def display_name(self) -> str:
         return self.name.replace("_", " ")
+
+    @property
+    def is_solo(self) -> bool:
+        return not self.requires_target
 
 
 @dataclass(frozen=True)
@@ -63,7 +68,8 @@ def init_db() -> None:
                 verb TEXT NOT NULL,
                 accept_verb TEXT NOT NULL DEFAULT '',
                 requires_accept INTEGER NOT NULL DEFAULT 1,
-                enabled INTEGER NOT NULL DEFAULT 1
+                enabled INTEGER NOT NULL DEFAULT 1,
+                requires_target INTEGER NOT NULL DEFAULT 1
             )
         """)
         conn.execute("""
@@ -106,6 +112,15 @@ def init_db() -> None:
         }
         if "media_url" not in pending_columns:
             conn.execute("ALTER TABLE pending ADD COLUMN media_url TEXT")
+        action_columns = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(actions)")
+        }
+        if "requires_target" not in action_columns:
+            conn.execute(
+                "ALTER TABLE actions "
+                "ADD COLUMN requires_target INTEGER NOT NULL DEFAULT 1"
+            )
 
 
 def get_action_by_name(name: str) -> Action | None:
@@ -139,13 +154,22 @@ def add_action(
     emoji: str,
     verb: str,
     requires_accept: int = 1,
+    requires_target: int = 1,
 ) -> None:
     with _connect() as conn:
         conn.execute(
             "INSERT OR IGNORE INTO actions "
-            "(name, emoji, verb, accept_verb, requires_accept) "
-            "VALUES (?, ?, ?, ?, ?)",
-            (name.lower(), emoji, verb, "", requires_accept),
+            "(name, emoji, verb, accept_verb, requires_accept, "
+            "requires_target) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                name.lower(),
+                emoji,
+                verb,
+                "",
+                requires_accept,
+                requires_target,
+            ),
         )
 
 
