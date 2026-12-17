@@ -97,6 +97,23 @@ SEARCH_QUERIES: dict[str, tuple[str, ...]] = {
     "спрятать": ("peekaboo", "hiding"),
     "поздравить": ("congratulations", "confetti celebration"),
     "пожужжать_на_ухо": ("whispering ear", "whisper"),
+    "открыть_окно": ("open window", "window breeze"),
+    "открыть_окно_для": ("open window", "window breeze"),
+    "проветрить_комнату": ("fresh air window", "curtain wind"),
+    "включить_музыку": ("listening music", "headphones music"),
+    "выключить_свет": ("light switch", "turn off light"),
+    "посидеть_на_подоконнике": ("window sill", "sitting by window"),
+    "хлопнуть_дверью": ("slamming door", "angry door"),
+    "выругаться": ("angry talking", "frustrated shouting"),
+    "выдохнуть": ("deep breath", "relax breathing"),
+    "закатить_глаза": ("eye roll", "rolling eyes"),
+    "уставиться_в_стену": ("staring blankly", "blank stare"),
+    "лечить": ("first aid", "bandage wound"),
+    "пожалеть": ("comforting hug", "console crying"),
+    "убаюкать": ("lullaby sleep", "putting to bed"),
+    "принести_воды": ("glass of water", "drinking water"),
+    "поправить_одеяло": ("tucking in blanket", "blanket sleep"),
+    "измерить_температуру": ("thermometer", "sick thermometer"),
 }
 
 
