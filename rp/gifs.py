@@ -42,6 +42,7 @@ SEARCH_QUERIES: dict[str, tuple[str, ...]] = {
     "подмигнуть": ("wink", "winking eye"),
     "пожать_руку": ("handshake", "shaking hands"),
     "похвалить": ("thumbs up", "praise"),
+    "наградить": ("award medal", "giving medal"),
     "толкнуть": ("push", "shove"),
     "облить_водой": ("water splash", "splash water"),
     "обрызгать": ("water spray", "squirt water"),
